@@ -801,6 +801,16 @@
       background: var(--primary-hover);
     }
 
+    .btn-download-disabled,
+    .btn-download-disabled:hover {
+      background: #334155;
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      cursor: not-allowed;
+      opacity: 0.7;
+      transform: none;
+    }
+
     .unlocked-banner {
       display: none;
       align-items: center;
@@ -1378,20 +1388,19 @@
                 <div class="platform-icon" aria-hidden="true">🐧</div>
                 <div>
                   <h3>Linux</h3>
-                  <span style="font-size: 0.76rem; color:#38bdf8;" data-i18n="dl_lin_sub">v3.0.1 跨發行版建置包</span>
+                  <span style="font-size: 0.76rem; color:#94a3b8;" data-i18n="dl_lin_sub">支援架構・預編譯版籌備中</span>
                 </div>
               </div>
               <div class="download-meta" data-i18n-html="dl_lin_meta">
-                • 格式: TAR.GZ 建置包 (786 KB)<br>
-                • 檔案: <code>MINE_v3.0.1_Linux_Source.tar.gz</code><br>
-                • 支援: Ubuntu, Fedora, Arch 等<br>
-                • 建置指令: <code>cargo build --release</code>
+                • 狀態: 預編譯版本尚未開放下載<br>
+                • 支援: Ubuntu, Fedora, Arch 等主流發行版<br>
+                • 說明: 暫不於此處提供直接下載
               </div>
             </div>
-            <a href="downloads/MINE_v3.0.1_Linux_Source.tar.gz?v=3.0.1" class="btn-download-file">
-              <span aria-hidden="true">📥</span>
-              <span data-i18n="dl_lin_btn">下載 Linux 版 (v3.0.1)</span>
-            </a>
+            <button type="button" class="btn-download-file btn-download-disabled" disabled>
+              <span aria-hidden="true">⏳</span>
+              <span data-i18n="dl_lin_btn">即將推出預編譯版</span>
+            </button>
           </div>
         </div>
       </div>
@@ -1491,7 +1500,7 @@
         cmp_r5_m: '免解壓 ZIP 虛擬瀏覽、檔案佔用程式偵測與終止、4 執行緒小檔平行複製',
         cmp_r6_k: '跨平台與體積',
         cmp_r6_o: '單一系統、肥大易卡頓',
-        cmp_r6_m: 'macOS 6.0 MB / Windows 7.8 MB / Linux 建置包，純 Rust 原生高速',
+        cmp_r6_m: 'macOS 6.0 MB / Windows 7.8 MB / 支援 Linux，純 Rust 原生高速',
         ges_title: '預設滑鼠手勢一覽',
         ges_sub: '按住滑鼠右鍵拖曳即可觸發，亦可於設定中自由自訂',
         g1_t: '返回上一頁',
@@ -1522,9 +1531,9 @@
         dl_mac_sub: 'v3.0.1 M1 / M2 / M3 / M4 原生版',
         dl_mac_meta: '• 格式: ZIP 封裝 (3.4 MB)<br>• 檔案: <code>MINE_v3.0.1_macOS_ARM64.zip</code><br>• 內含: <code>MINE.app</code> 原生應用程式<br>• 特色: 極致能效，瞬間啟動',
         dl_mac_btn: '下載 macOS 版 (v3.0.1)',
-        dl_lin_sub: 'v3.0.1 跨發行版建置包',
-        dl_lin_meta: '• 格式: TAR.GZ 建置包 (786 KB)<br>• 檔案: <code>MINE_v3.0.1_Linux_Source.tar.gz</code><br>• 支援: Ubuntu, Fedora, Arch 等<br>• 建置指令: <code>cargo build --release</code>',
-        dl_lin_btn: '下載 Linux 版 (v3.0.1)',
+        dl_lin_sub: '支援架構・預編譯版籌備中',
+        dl_lin_meta: '• 狀態: 預編譯版本尚未開放下載<br>• 支援: Ubuntu, Fedora, Arch 等主流發行版<br>• 說明: 暫不於此處提供直接下載',
+        dl_lin_btn: '即將推出預編譯版',
         contact_title: '客服與意見回饋',
         contact_desc: '若在使用過程中遇到問題、功能建議、商務合作或授權洽詢，歡迎來信聯絡我們：',
         footer_site: '專案專頁：',
@@ -1598,7 +1607,7 @@
         cmp_r5_m: 'Zero-extract ZIP VFS, File Lock Detector & 4-thread small-file copy',
         cmp_r6_k: 'Footprint & OS',
         cmp_r6_o: 'Single OS, heavy RAM usage',
-        cmp_r6_m: 'macOS 6.0 MB / Windows 7.8 MB / Linux package, pure Rust native speed',
+        cmp_r6_m: 'macOS 6.0 MB / Windows 7.8 MB / Linux supported, pure Rust native speed',
         ges_title: 'Default Mouse Gestures',
         ges_sub: 'Hold right-click and drag to trigger; fully customizable in Settings',
         g1_t: 'Go Back',
@@ -1629,9 +1638,9 @@
         dl_mac_sub: 'v3.0.1 M1 / M2 / M3 / M4 Native',
         dl_mac_meta: '• Format: ZIP Archive (3.4 MB)<br>• File: <code>MINE_v3.0.1_macOS_ARM64.zip</code><br>• Includes: <code>MINE.app</code> native bundle<br>• Ultra-efficient, instant launch',
         dl_mac_btn: 'Download macOS (v3.0.1)',
-        dl_lin_sub: 'v3.0.1 Cross-Distro Package',
-        dl_lin_meta: '• Format: TAR.GZ Package (786 KB)<br>• File: <code>MINE_v3.0.1_Linux_Source.tar.gz</code><br>• Supports: Ubuntu, Fedora, Arch, etc.<br>• Build: <code>cargo build --release</code>',
-        dl_lin_btn: 'Download Linux (v3.0.1)',
+        dl_lin_sub: 'Supported · Prebuilt Binary Coming Soon',
+        dl_lin_meta: '• Status: Prebuilt binary not yet available<br>• Support: Ubuntu, Fedora, Arch & major distros<br>• Note: Direct download is currently unavailable',
+        dl_lin_btn: 'Prebuilt Binary Coming Soon',
         contact_title: 'Support & Feedback',
         contact_desc: 'Questions, bug reports, feature requests, or licensing inquiries? Reach out to our dedicated app support email:',
         footer_site: 'Project Page: ',
@@ -1705,7 +1714,7 @@
         cmp_r5_m: 'ZIP仮想閲覧・ロック検出＆終了・4スレッド並列コピー',
         cmp_r6_k: '対応OS・サイズ',
         cmp_r6_o: '単一OS・メモリ消費が大きい',
-        cmp_r6_m: 'macOS 6.0 MB / Windows 7.8 MB / Linux、純Rustネイティブ高速動作',
+        cmp_r6_m: 'macOS 6.0 MB / Windows 7.8 MB / Linux対応、純Rustネイティブ高速動作',
         ges_title: '標準マウスジェスチャー',
         ges_sub: '右クリックを押しながらドラッグするだけで実行（設定から変更可）',
         g1_t: '前のページへ戻る',
@@ -1736,9 +1745,9 @@
         dl_mac_sub: 'v3.0.1 M1 / M2 / M3 / M4 ネイティブ',
         dl_mac_meta: '• 形式: ZIP アーカイブ (3.4 MB)<br>• ファイル: <code>MINE_v3.0.1_macOS_ARM64.zip</code><br>• 内容: <code>MINE.app</code> ネイティブアプリ<br>• 省電力・高速起動',
         dl_mac_btn: 'macOS 版をダウンロード (v3.0.1)',
-        dl_lin_sub: 'v3.0.1 ビルドパッケージ',
-        dl_lin_meta: '• 形式: TAR.GZ パッケージ (786 KB)<br>• ファイル: <code>MINE_v3.0.1_Linux_Source.tar.gz</code><br>• 対応: Ubuntu, Fedora, Arch など<br>• ビルド: <code>cargo build --release</code>',
-        dl_lin_btn: 'Linux 版をダウンロード (v3.0.1)',
+        dl_lin_sub: '対応環境・プリビルド版 準備中',
+        dl_lin_meta: '• 状態: プリビルド版はまだ公開されていません<br>• 対応: Ubuntu, Fedora, Arch など主要ディストロ<br>• 案内: 現在はダウンロードできません',
+        dl_lin_btn: 'プリビルド版 近日公開',
         contact_title: 'サポート・お問い合わせ',
         contact_desc: '不具合報告、機能のご要望、ビジネス・ライセンスに関するご相談は下記メールまでご連絡ください：',
         footer_site: '製品ページ：',
