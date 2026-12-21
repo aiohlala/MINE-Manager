@@ -562,26 +562,58 @@
     /* Features Grid */
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.5rem;
+    }
+
+    @media (max-width: 1024px) {
+      .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .feature-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.75rem;
-      transition: transform 0.2s, border-color 0.2s;
+      padding: 1.15rem 1.25rem 1.5rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
     }
 
     .feature-card:hover {
       transform: translateY(-4px);
-      border-color: var(--primary);
+      border-color: var(--accent);
+      box-shadow: 0 14px 28px rgba(6, 182, 212, 0.14);
     }
 
-    .feature-icon {
-      font-size: 2rem;
-      margin-bottom: 1rem;
+    .feature-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #111c33;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      margin-bottom: 1.05rem;
+    }
+
+    .feature-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+
+    .feature-card:hover .feature-thumb img {
+      transform: scale(1.035);
     }
 
     .feature-card h3 {
@@ -1189,55 +1221,73 @@
 
       <div class="features-grid">
         <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">田</div>
+          <div class="feature-thumb">
+            <img src="assets/features/f1_mdi.jpg" alt="" width="800" height="450" loading="lazy" decoding="async">
+          </div>
           <h3 data-i18n="f1_title">無限制多視窗 MDI 分割</h3>
           <p data-i18n="f1_desc">自由開啟多個獨立子視窗，一鍵切換左右／上下並排、智慧網格、層疊與自由拖放；支援八方向邊框縮放與跨視窗直接拖曳搬移。</p>
         </article>
 
         <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🖱️</div>
+          <div class="feature-thumb">
+            <img src="assets/features/f2_gestures.jpg" alt="" width="800" height="450" loading="lazy" decoding="async">
+          </div>
           <h3 data-i18n="f2_title">滑鼠右鍵手勢與快速定位</h3>
           <p data-i18n="f2_desc">按住右鍵劃出軌跡即完成返回、上一層、開新視窗、關閉或智慧網格；按住右鍵＋滾輪瞬跳清單首尾，並可自訂手勢動作。</p>
         </article>
 
         <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🎨</div>
+          <div class="feature-thumb">
+            <img src="assets/features/f3_studio.jpg" alt="" width="800" height="450" loading="lazy" decoding="async">
+          </div>
           <h3 data-i18n="f3_title">大圖檢視與修圖工作室</h3>
           <p data-i18n="f3_desc">內建高速大圖瀏覽、裁切、自由旋轉／左右翻轉、塗抹抹除、克隆圖章、RGB 曲線、自動調色、明度柔膚、閃光 G7×2 濾鏡及 .lrtemplate / .xmp 預設匯入。</p>
         </article>
 
         <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🎬</div>
+          <div class="feature-thumb">
+            <img src="assets/features/f4_video.jpg" alt="" width="800" height="450" loading="lazy" decoding="async">
+          </div>
           <h3 data-i18n="f4_title">完整動圖播放與影音工具</h3>
           <p data-i18n="f4_desc">串流引擎完整循環播放 GIF / APNG / 動態 WebP 不再截斷，支援動圖轉 MP4 / MOV / WebM、影片 A-B 循環、無損快剪與一鍵另存影格。</p>
         </article>
 
         <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🖼️</div>
+          <div class="feature-thumb">
+            <img src="assets/features/f5_heic.jpg" alt="" width="800" height="450" loading="lazy" decoding="async">
+          </div>
           <h3 data-i18n="f5_title">HEIC / 相機 RAW 預覽與轉檔</h3>
           <p data-i18n="f5_desc">原生硬解 HEIC/HEIF 縮圖與 JPEG 加速快取，支援 CR2 等相機 RAW 預覽，右鍵即可單選或批次轉存 JPG / PNG（可調壓縮率與縮放）。</p>
         </article>
 
         <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">📦</div>
+          <div class="feature-thumb">
+            <img src="assets/features/f6_zip_shelf.jpg" alt="" width="800" height="450" loading="lazy" decoding="async">
+          </div>
           <h3 data-i18n="f6_title">免解壓 ZIP 瀏覽與暫存架</h3>
           <p data-i18n="f6_desc">雙擊 .zip 像資料夾一樣直接瀏覽、預覽與選擇性安全解壓（防 zip-slip）。可收合「檔案暫存架」讓你跨資料夾集中搬運與批次轉檔。</p>
         </article>
 
         <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🔒</div>
+          <div class="feature-thumb">
+            <img src="assets/features/f7_lock_copy.jpg" alt="" width="800" height="450" loading="lazy" decoding="async">
+          </div>
           <h3 data-i18n="f7_title">佔用偵測・平行複製・檢視記憶</h3>
           <p data-i18n="f7_desc">刪檔失敗一鍵查詢是誰鎖住檔案（支援二次確認終止）。大量小檔自動啟用 4 執行緒平行複製，並獨立記憶各資料夾檢視與排序偏好。</p>
         </article>
 
         <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">⚡</div>
+          <div class="feature-thumb">
+            <img src="assets/features/f8_cross_os.jpg" alt="" width="800" height="450" loading="lazy" decoding="async">
+          </div>
           <h3 data-i18n="f8_title">極輕量跨平台・隨插即用</h3>
           <p data-i18n="f8_desc">原生支援 Windows 10/11、macOS Apple Silicon 與 Linux。可攜式 JSON 設定，支援多核心搜尋、MTP 手機與 SMB 網路磁碟，閒置零負擔。</p>
         </article>
 
         <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">✏️</div>
+          <div class="feature-thumb">
+            <img src="assets/features/f9_text_edit.jpg" alt="" width="800" height="450" loading="lazy" decoding="async">
+          </div>
           <h3 data-i18n="f9_title">安全純文字即時編輯器</h3>
           <p data-i18n="f9_desc">零額外依賴直接在預覽窗編輯 .txt / .md / .json / .ini / .bat / 程式碼，可展開大視窗並支援 Ctrl+S 存檔、搜尋計數；內建 BOM / CRLF 保留、非 UTF-8 防亂碼、原子寫入與外部修改偵測。</p>
         </article>
