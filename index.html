@@ -1189,6 +1189,12 @@
           <h3 data-i18n="f8_title">極輕量跨平台・隨插即用</h3>
           <p data-i18n="f8_desc">原生支援 Windows 10/11、macOS Apple Silicon 與 Linux。可攜式 JSON 設定，支援多核心搜尋、MTP 手機與 SMB 網路磁碟，閒置零負擔。</p>
         </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">✏️</div>
+          <h3 data-i18n="f9_title">安全純文字即時編輯器</h3>
+          <p data-i18n="f9_desc">零額外依賴直接在預覽窗編輯 .txt / .md / .json / .ini / .bat / 程式碼，可展開大視窗並支援 Ctrl+S 存檔、搜尋計數；內建 BOM / CRLF 保留、非 UTF-8 防亂碼、原子寫入與外部修改偵測。</p>
+        </article>
       </div>
     </section>
 
@@ -1237,7 +1243,12 @@
             <tr>
               <td><strong data-i18n="cmp_r6_k">跨平台與體積</strong></td>
               <td data-i18n="cmp_r6_o">單一系統、肥大易卡頓</td>
-              <td class="col-mine" data-i18n="cmp_r6_m">macOS 6.0 MB / Windows 7.8 MB / Linux 源碼包，純 Rust 原生高速</td>
+              <td class="col-mine" data-i18n="cmp_r6_m">macOS 6.0 MB / Windows 7.8 MB / 支援 Linux，純 Rust 原生高速</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="cmp_r7_k">純文字／設定檔編輯</strong></td>
+              <td data-i18n="cmp_r7_o">❌ 需另開記事本或編輯器</td>
+              <td class="col-mine" data-i18n="cmp_r7_m">預覽窗直接編輯與大視窗切換、Ctrl+S 原子存檔、保留 BOM / CRLF、非 UTF-8 與外部修改保護</td>
             </tr>
           </tbody>
         </table>
@@ -1436,7 +1447,7 @@
     const I18N = {
       'zh-TW': {
         page_title: 'MINE - Multiple Interface Next-gen Explorer | 極輕量多視窗・手勢・即時修圖與剪輯檔案總管',
-        page_desc: '純 Rust 原生打造的新世代超輕量多視窗與滑鼠手勢檔案總管（壓縮包僅 3.4～3.6 MB）。支援無限制視窗自由並排、右鍵手勢、內建修圖工作室、串流完整動圖播放與轉影片、免解壓 ZIP 瀏覽、暫存架與檔案佔用偵測，支援 Windows、macOS 與 Linux。',
+        page_desc: '純 Rust 原生打造的新世代超輕量多視窗與滑鼠手勢檔案總管（壓縮包僅 3.4～3.6 MB）。支援無限制視窗自由並排、右鍵手勢、內建修圖工作室、串流完整動圖播放與轉影片、免解壓 ZIP 瀏覽、暫存架、佔用偵測與安全純文字即時編輯，支援 Windows、macOS 與 Linux。',
         skip_link: '跳至主要內容',
         nav_features: '核心特色',
         nav_compare: '優勢比較',
@@ -1445,7 +1456,7 @@
         nav_download: '立即下載',
         hero_badge: '純 Rust 原生打造・僅約 6–8 MB（壓縮包 3.4–3.6 MB）',
         hero_title: '無限制多視窗自由分割・<span class="gradient">滑鼠手勢極速操控</span><br>內建修圖、動圖與影片剪輯的一站式檔案工作台',
-        hero_desc: '<strong>v3.0.3</strong> 專為跨平台重度效率打造：結合<strong>多視窗自由排列</strong>、<strong>滑鼠手勢</strong>、<strong>大圖檢視與修圖工作室</strong>、<strong>完整串流動圖播放與轉影片</strong>、<strong>免解壓 ZIP 瀏覽</strong>、<strong>檔案暫存架</strong>與<strong>佔用程式偵測</strong>，原生支援 Windows 10/11、macOS (Apple Silicon) 與 Linux。',
+        hero_desc: '<strong>v3.0.3</strong> 專為跨平台重度效率打造：結合<strong>多視窗自由排列</strong>、<strong>滑鼠手勢</strong>、<strong>大圖檢視與修圖工作室</strong>、<strong>完整串流動圖播放與轉影片</strong>、<strong>免解壓 ZIP 瀏覽</strong>、<strong>檔案暫存架</strong>、<strong>佔用程式偵測</strong>與<strong>安全純文字即時編輯</strong>，原生支援 Windows 10/11、macOS (Apple Silicon) 與 Linux。',
         hero_cta_dl: '前往下載中心 (v3.0.3)',
         hero_cta_feat: '探索 v3.0.3 全功能',
         mock_back: '⬅ 上一頁',
@@ -1478,6 +1489,8 @@
         f7_desc: '刪檔失敗一鍵查詢是誰鎖住檔案（支援二次確認終止）。大量小檔自動啟用 4 執行緒平行複製，並獨立記憶各資料夾檢視與排序偏好。',
         f8_title: '極輕量跨平台・隨插即用',
         f8_desc: '原生支援 Windows 10/11、macOS Apple Silicon 與 Linux。可攜式 JSON 設定，支援多核心搜尋、MTP 手機與 SMB 網路磁碟，閒置零負擔。',
+        f9_title: '安全純文字即時編輯器',
+        f9_desc: '零額外依賴直接在預覽窗編輯 .txt / .md / .json / .ini / .bat / 程式碼，可展開大視窗並支援 Ctrl+S 存檔、搜尋計數；內建 BOM / CRLF 保留、非 UTF-8 防亂碼、原子寫入與外部修改偵測。',
         cmp_title: '為什麼選擇 MINE？',
         cmp_sub: '把多視窗檔案總管與日常修圖剪輯工作流，濃縮進一個僅數 MB 的極速原生程式',
         cmp_col_feat: '能力指標',
@@ -1501,6 +1514,9 @@
         cmp_r6_k: '跨平台與體積',
         cmp_r6_o: '單一系統、肥大易卡頓',
         cmp_r6_m: 'macOS 6.0 MB / Windows 7.8 MB / 支援 Linux，純 Rust 原生高速',
+        cmp_r7_k: '純文字／設定檔編輯',
+        cmp_r7_o: '❌ 需另開記事本或編輯器',
+        cmp_r7_m: '預覽窗直接編輯與大視窗切換、Ctrl+S 原子存檔、保留 BOM / CRLF、非 UTF-8 與外部修改保護',
         ges_title: '預設滑鼠手勢一覽',
         ges_sub: '按住滑鼠右鍵拖曳即可觸發，亦可於設定中自由自訂',
         g1_t: '返回上一頁',
@@ -1543,7 +1559,7 @@
       },
       'en': {
         page_title: 'MINE - Multiple Interface Next-gen Explorer | Lightweight Multi-Pane File Manager',
-        page_desc: 'A blazing-fast native Rust file manager (6–8 MB binary) with unlimited MDI split panes, mouse gestures, built-in Photo Studio & Lightbox, full-length animated media & video tools, zero-extract ZIP browsing, File Shelf, and File Lock Detector for Windows, macOS, and Linux.',
+        page_desc: 'A blazing-fast native Rust file manager (6–8 MB binary) with unlimited MDI split panes, mouse gestures, built-in Photo Studio & Lightbox, full-length animated media & video tools, zero-extract ZIP browsing, File Shelf, File Lock Detector, and safe inline text editing for Windows, macOS, and Linux.',
         skip_link: 'Skip to main content',
         nav_features: 'Features',
         nav_compare: 'Compare',
@@ -1552,7 +1568,7 @@
         nav_download: 'Download',
         hero_badge: 'Pure Native Rust · Only 6–8 MB Binary (3.4–3.6 MB Zip)',
         hero_title: 'Unlimited Multi-Pane Workspace · <span class="gradient">Mouse Gesture Control</span><br>With Built-in Photo Editing, Animated Media & Video Tools',
-        hero_desc: '<strong>v3.0.3</strong> combines <strong>unlimited MDI tiling panes</strong>, <strong>custom mouse gestures</strong>, <strong>Lightbox & Photo Studio</strong>, <strong>full-length streaming GIF/APNG/WebP & video export</strong>, <strong>zero-extract ZIP browsing</strong>, <strong>File Shelf</strong>, and <strong>File Lock Detector</strong> across Windows 10/11, macOS (Apple Silicon), and Linux.',
+        hero_desc: '<strong>v3.0.3</strong> combines <strong>unlimited MDI tiling panes</strong>, <strong>custom mouse gestures</strong>, <strong>Lightbox & Photo Studio</strong>, <strong>full-length streaming GIF/APNG/WebP & video export</strong>, <strong>zero-extract ZIP browsing</strong>, <strong>File Shelf</strong>, <strong>File Lock Detector</strong>, and <strong>safe inline text editing</strong> across Windows 10/11, macOS (Apple Silicon), and Linux.',
         hero_cta_dl: 'Go to Downloads (v3.0.3)',
         hero_cta_feat: 'Explore v3.0.3 Features',
         mock_back: '⬅ Back',
@@ -1585,6 +1601,8 @@
         f7_desc: 'Detect which process locks a file when delete fails (with confirmed terminate). Automatic 4-thread parallel copy for small files and per-folder view/sort memory.',
         f8_title: 'Tiny, Cross-Platform & Portable',
         f8_desc: 'Native on Windows 10/11, macOS Apple Silicon, and Linux. Portable JSON config, multi-core search, MTP phone & SMB drive support, with zero idle overhead.',
+        f9_title: 'Safe Inline Text Editor',
+        f9_desc: 'Edit .txt, .md, .json, .ini, .bat & code right in the preview pane or expanded window with Ctrl+S, find count, UTF-8 BOM/CRLF fidelity, non-UTF-8 overwrite guard, atomic saves & external-change alerts.',
         cmp_title: 'Why MINE?',
         cmp_sub: 'Replace bloated explorers and extra utility apps with one fast native workspace',
         cmp_col_feat: 'Capability',
@@ -1608,6 +1626,9 @@
         cmp_r6_k: 'Footprint & OS',
         cmp_r6_o: 'Single OS, heavy RAM usage',
         cmp_r6_m: 'macOS 6.0 MB / Windows 7.8 MB / Linux supported, pure Rust native speed',
+        cmp_r7_k: 'Text & Config Editing',
+        cmp_r7_o: '❌ Requires external editor',
+        cmp_r7_m: 'Inline & expanded editor, Ctrl+S atomic save, BOM/CRLF fidelity, non-UTF-8 & conflict guards',
         ges_title: 'Default Mouse Gestures',
         ges_sub: 'Hold right-click and drag to trigger; fully customizable in Settings',
         g1_t: 'Go Back',
@@ -1650,7 +1671,7 @@
       },
       'ja': {
         page_title: 'MINE - Multiple Interface Next-gen Explorer | 超軽量マルチペイン・ジェスチャー対応ファイルマネージャー',
-        page_desc: '純 Rust ネイティブで開発された超軽量ファイルマネージャー（本体 6〜8 MB）。無制限マルチペイン分割、マウスジェスチャー、内蔵フォトレタッチ、GIF/APNG/WebP 完全再生＆動画変換、ZIP 仮想閲覧、ファイルシェルフ、ロック検出に対応。Windows / macOS / Linux 対応。',
+        page_desc: '純 Rust ネイティブで開発された超軽量ファイルマネージャー（本体 6〜8 MB）。無制限マルチペイン分割、マウスジェスチャー、内蔵フォトレタッチ、GIF/APNG/WebP 完全再生＆動画変換、ZIP 仮想閲覧、ファイルシェルフ、ロック検出、安全なテキスト直接編集に対応。Windows / macOS / Linux 対応。',
         skip_link: 'メインコンテンツへ移動',
         nav_features: '主な機能',
         nav_compare: '比較',
@@ -1659,7 +1680,7 @@
         nav_download: 'ダウンロード',
         hero_badge: '純 Rust ネイティブ・本体 6〜8 MB（圧縮 3.4〜3.6 MB）',
         hero_title: '無制限マルチペイン分割・<span class="gradient">マウスジェスチャー操作</span><br>画像編集・アニメ再生・動画カットを一体化した作業環境',
-        hero_desc: '<strong>v3.0.3</strong> はクロスプラットフォームで究極の効率を実現。<strong>自由なマルチウィンドウ配置</strong>、<strong>右クリックジェスチャー</strong>、<strong>内蔵フォトスタジオ</strong>、<strong>GIF/APNG/WebP の完全ストリーミング再生＆動画変換</strong>、<strong>解凍不要の ZIP 閲覧</strong>、<strong>ファイルシェルフ</strong>、<strong>ロック検出</strong>を Windows・macOS (Apple Silicon)・Linux で提供します。',
+        hero_desc: '<strong>v3.0.3</strong> はクロスプラットフォームで究極の効率を実現。<strong>自由なマルチウィンドウ配置</strong>、<strong>右クリックジェスチャー</strong>、<strong>内蔵フォトスタジオ</strong>、<strong>GIF/APNG/WebP の完全ストリーミング再生＆動画変換</strong>、<strong>解凍不要の ZIP 閲覧</strong>、<strong>ファイルシェルフ</strong>、<strong>ロック検出</strong>、<strong>安全なテキスト直接編集</strong>を Windows・macOS (Apple Silicon)・Linux で提供します。',
         hero_cta_dl: 'ダウンロードへ (v3.0.3)',
         hero_cta_feat: 'v3.0.3 の機能を見る',
         mock_back: '⬅ 戻る',
@@ -1692,6 +1713,8 @@
         f7_desc: '削除できないファイルを掴んでいるプロセスを特定（確認付き終了可）。小ファイルの4スレッド並列コピーと、フォルダごとの表示・並び替え記憶を搭載。',
         f8_title: '超軽量クロスプラットフォーム',
         f8_desc: 'Windows 10/11、macOS Apple Silicon、Linux ネイティブ対応。ポータブル JSON 設定、マルチコア検索、MTPスマホ／SMB共有に対応しアイドル負荷ゼロ。',
+        f9_title: '安全な内蔵テキストエディタ',
+        f9_desc: '.txt / .md / .json / .ini / .bat / コードをプレビュー欄や拡大ウィンドウで直接編集。Ctrl+S 保存・検索件数・BOM/CRLF 保持・非 UTF-8 保護・アトミック保存・外部変更警告を完備。',
         cmp_title: 'MINE が選ばれる理由',
         cmp_sub: '標準ファイラーの不満を解消し、編集ツールまで一つの軽量アプリに統合',
         cmp_col_feat: '機能項目',
@@ -1715,6 +1738,9 @@
         cmp_r6_k: '対応OS・サイズ',
         cmp_r6_o: '単一OS・メモリ消費が大きい',
         cmp_r6_m: 'macOS 6.0 MB / Windows 7.8 MB / Linux対応、純Rustネイティブ高速動作',
+        cmp_r7_k: 'テキスト・設定編集',
+        cmp_r7_o: '❌ 外部エディタが必要',
+        cmp_r7_m: 'プレビュー＆拡大編集・Ctrl+S アトミック保存・BOM/CRLF 保持・外部変更保護',
         ges_title: '標準マウスジェスチャー',
         ges_sub: '右クリックを押しながらドラッグするだけで実行（設定から変更可）',
         g1_t: '前のページへ戻る',
