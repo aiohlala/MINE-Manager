@@ -4,15 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MINE - Multiple Interface Next-gen Explorer | 極輕量無限制多視窗・手勢・即時影像與影片剪輯檔案總管</title>
+  <title>MINE - Multiple Interface Next-gen Explorer | 極輕量多視窗・手勢・即時修圖與剪輯檔案總管</title>
   <meta name="description"
-    content="新世代超輕量級無限制多視窗與滑鼠手勢檔案總管（僅約 3.2～3.4 MB）。支援無限制視窗自由並排、右鍵手勢、預覽區即時圖片裁切與塗抹/克隆抹除、HEIC 批次轉存 JPG/PNG、影片無損快速剪輯與 A-B 循環播放、手機 USB 與網路磁碟整合，原生支援 Windows 10/11、macOS 與 Linux。">
+    content="純 Rust 原生打造的新世代超輕量多視窗與滑鼠手勢檔案總管（壓縮包僅 3.4～3.6 MB）。支援無限制視窗自由並排、右鍵手勢、內建大圖檢視與修圖工作室、串流完整動圖播放與動圖轉影片、HEIC/RAW 轉檔、免解壓 ZIP 瀏覽、暫存架與檔案佔用偵測，支援 Windows 10/11、macOS 與 Linux。">
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='6' width='88' height='88' rx='22' fill='%23EBF5FF' stroke='%235EA0E6' stroke-width='4'/%3E%3Crect x='26' y='16' width='56' height='46' rx='10' fill='%23FFF5F8' stroke='%2334435E' stroke-width='3.5'/%3E%3Crect x='26' y='16' width='56' height='12' rx='6' fill='%23FFBDD2' stroke='%2334435E' stroke-width='3'/%3E%3Ccircle cx='35' cy='22' r='2.3' fill='%23FFF'/%3E%3Ccircle cx='43' cy='22' r='2.3' fill='%23FFF'/%3E%3Cpath d='M20 44 L23 26 L39 38 Z' fill='%23FFD75A' stroke='%2334435E' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M23 41 L25 30 L35 38 Z' fill='%23FFA5BE'/%3E%3Cpath d='M57 38 L73 26 L76 44 Z' fill='%23FFD75A' stroke='%2334435E' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M61 38 L71 30 L73 41 Z' fill='%23FFA5BE'/%3E%3Crect x='16' y='36' width='64' height='48' rx='12' fill='%23FFE887' stroke='%2334435E' stroke-width='3.8'/%3E%3Ccircle cx='35' cy='58' r='3.6' fill='%2334435E'/%3E%3Ccircle cx='34' cy='56.8' r='1.3' fill='%23FFF'/%3E%3Ccircle cx='61' cy='58' r='3.6' fill='%2334435E'/%3E%3Ccircle cx='60' cy='56.8' r='1.3' fill='%23FFF'/%3E%3Cellipse cx='26' cy='63' rx='4.8' ry='2.8' fill='%23FF91AF'/%3E%3Cellipse cx='70' cy='63' rx='4.8' ry='2.8' fill='%23FF91AF'/%3E%3Cpath d='M42 62 Q45 66 48 62 Q51 66 54 62' fill='none' stroke='%2334435E' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M79 67 L81.5 73.5 L88 76 L81.5 78.5 L79 85 L76.5 78.5 L70 76 L76.5 73.5 Z' fill='%2328C8F0' stroke='%23FFF' stroke-width='1.5'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap"
     rel="stylesheet">
   <style>
     :root {
@@ -37,11 +37,41 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', 'Noto Sans JP', sans-serif;
       background-color: var(--bg-dark);
       color: var(--text-main);
       line-height: 1.6;
       overflow-x: hidden;
+    }
+
+    :where(a:any-link, button, input):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .skip-link:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 200;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
     }
 
     /* Header & Nav */
@@ -50,9 +80,9 @@
       top: 0;
       z-index: 100;
       backdrop-filter: blur(16px);
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       border-bottom: 1px solid var(--border);
-      padding: 1rem 2rem;
+      padding: 0.9rem 1.5rem;
     }
 
     .nav-container {
@@ -61,55 +91,105 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
     .logo-badge {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
       font-size: 1.35rem;
       font-weight: 800;
       color: #fff;
       text-decoration: none;
+      flex-shrink: 0;
     }
 
     .logo-icon {
-      width: 38px;
-      height: 38px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
+      width: 40px;
+      height: 40px;
+      background: transparent;
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .nav-links {
       display: flex;
-      gap: 1.5rem;
+      gap: 1.25rem;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .nav-link {
       color: var(--text-muted);
       text-decoration: none;
       font-weight: 500;
+      font-size: 0.95rem;
       transition: color 0.2s;
+      white-space: nowrap;
     }
 
     .nav-link:hover {
       color: #fff;
     }
 
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 0.2rem;
+      gap: 0.15rem;
+    }
+
+    .lang-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.65rem;
+      min-block-size: 28px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+      white-space: nowrap;
+    }
+
+    .lang-btn:hover {
+      color: #fff;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+    }
+
     .btn-nav-download {
       background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #fff;
-      padding: 0.55rem 1.25rem;
+      padding: 0.5rem 1.15rem;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 700;
+      font-size: 0.92rem;
       box-shadow: 0 2px 10px rgba(6, 182, 212, 0.3);
       transition: transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
     }
 
     .btn-nav-download:hover {
@@ -121,7 +201,7 @@
     .hero {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 5rem 1.5rem 3rem;
+      padding: 4.5rem 1.5rem 2.5rem;
       text-align: center;
     }
 
@@ -140,10 +220,10 @@
     }
 
     .hero h1 {
-      font-size: 3.25rem;
+      font-size: 3.1rem;
       font-weight: 900;
-      line-height: 1.2;
-      margin-bottom: 1.5rem;
+      line-height: 1.22;
+      margin-bottom: 1.35rem;
       letter-spacing: -0.02em;
     }
 
@@ -154,10 +234,10 @@
     }
 
     .hero p {
-      font-size: 1.2rem;
+      font-size: 1.12rem;
       color: var(--text-muted);
-      max-width: 800px;
-      margin: 0 auto 2.5rem;
+      max-width: 820px;
+      margin: 0 auto 2.25rem;
     }
 
     .hero-cta {
@@ -170,14 +250,14 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #fff;
-      padding: 0.9rem 2.2rem;
+      padding: 0.9rem 2.1rem;
       border-radius: 12px;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
       box-shadow: 0 4px 20px rgba(2, 132, 199, 0.4);
       transition: all 0.2s;
     }
@@ -191,9 +271,9 @@
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border);
-      padding: 0.9rem 2rem;
+      padding: 0.9rem 1.9rem;
       border-radius: 12px;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 600;
       text-decoration: none;
       display: inline-flex;
@@ -210,27 +290,30 @@
     /* App UI Mockup Showcase */
     .mockup-container {
       max-width: 1140px;
-      margin: 3.5rem auto 5rem;
+      margin: 3.25rem auto 4.5rem;
       border-radius: 16px;
       background: #1e293b;
       border: 1px solid #475569;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
       overflow: hidden;
       position: relative;
+      text-align: left;
     }
 
     .mockup-window-header {
       background: #334155;
-      padding: 0.75rem 1.25rem;
+      padding: 0.7rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid #475569;
+      gap: 0.75rem;
     }
 
     .window-dots {
       display: flex;
       gap: 0.5rem;
+      flex-shrink: 0;
     }
 
     .dot {
@@ -252,43 +335,45 @@
     }
 
     .window-title {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: #cbd5e1;
+      text-align: center;
     }
 
     .mockup-toolbar {
       background: #1e293b;
       padding: 0.5rem 1rem;
       display: flex;
-      gap: 0.6rem;
+      gap: 0.5rem;
       align-items: center;
+      flex-wrap: wrap;
       border-bottom: 1px solid #334155;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .mockup-tool-btn {
       background: #334155;
       color: #f1f5f9;
-      padding: 0.3rem 0.65rem;
+      padding: 0.28rem 0.6rem;
       border-radius: 5px;
       display: flex;
       align-items: center;
       gap: 0.3rem;
+      white-space: nowrap;
     }
 
     .mockup-tool-btn.active {
       background: var(--primary);
     }
 
-    /* Multi-Window MDI Grid Mockup */
     .mockup-panes-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       padding: 8px;
       background: #0f172a;
-      min-height: 420px;
+      min-height: 360px;
     }
 
     .mockup-pane {
@@ -323,12 +408,13 @@
     .pane-addr-bar {
       padding: 0.35rem 0.6rem;
       background: #0f172a;
-      display: flex;
-      gap: 0.4rem;
       border-bottom: 1px solid #334155;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
       color: #94a3b8;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .pane-file-list {
@@ -347,9 +433,9 @@
       padding: 0.25rem 0.4rem;
       border-radius: 4px;
       color: #cbd5e1;
+      gap: 0.5rem;
     }
 
-    .file-row:hover,
     .file-row.selected {
       background: rgba(2, 132, 199, 0.25);
       color: #fff;
@@ -365,71 +451,72 @@
       color: #64748b;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
+      white-space: nowrap;
     }
 
-    /* Gesture Overlay Demo within Mockup */
     .gesture-indicator-demo {
       position: absolute;
-      bottom: 2rem;
+      bottom: 1.5rem;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.94);
       border: 1.5px solid var(--accent);
-      padding: 0.75rem 1.75rem;
+      padding: 0.65rem 1.4rem;
       border-radius: 12px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.85rem;
       backdrop-filter: blur(12px);
+      max-width: calc(100% - 2rem);
       animation: pulseGlow 2.5s infinite;
     }
 
     @keyframes pulseGlow {
-
-      0%,
-      100% {
+      0%, 100% {
         box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
       }
-
       50% {
         box-shadow: 0 0 25px rgba(6, 182, 212, 0.6);
       }
     }
 
     .gesture-arrow {
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       color: var(--accent);
       font-weight: 900;
+      flex-shrink: 0;
     }
 
     .gesture-text {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #fff;
     }
 
-    /* Problem vs Solution Comparison Table */
+    /* Sections */
     .section-container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 5rem 1.5rem;
+      padding: 4.5rem 1.5rem;
     }
 
     .section-title {
       text-align: center;
-      margin-bottom: 3rem;
+      margin-bottom: 2.75rem;
     }
 
     .section-title h2 {
-      font-size: 2.25rem;
+      font-size: 2.15rem;
       font-weight: 800;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.7rem;
     }
 
     .section-title p {
       color: var(--text-muted);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin: 0 auto;
     }
 
     .table-card {
@@ -444,21 +531,22 @@
       width: 100%;
       border-collapse: collapse;
       text-align: left;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     th {
       background: #0f172a;
-      padding: 1.1rem 1.25rem;
+      padding: 1.05rem 1.25rem;
       font-weight: 700;
       color: #e2e8f0;
       border-bottom: 1px solid var(--border);
     }
 
     td {
-      padding: 1.1rem 1.25rem;
+      padding: 1.05rem 1.25rem;
       border-bottom: 1px solid rgba(51, 65, 85, 0.5);
       color: #cbd5e1;
+      vertical-align: top;
     }
 
     tr:last-child td {
@@ -474,15 +562,15 @@
     /* Features Grid */
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
     }
 
     .feature-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 2rem;
+      padding: 1.75rem;
       transition: transform 0.2s, border-color 0.2s;
     }
 
@@ -492,51 +580,51 @@
     }
 
     .feature-icon {
-      font-size: 2.2rem;
-      margin-bottom: 1.2rem;
+      font-size: 2rem;
+      margin-bottom: 1rem;
     }
 
     .feature-card h3 {
-      font-size: 1.3rem;
+      font-size: 1.18rem;
       font-weight: 700;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.65rem;
       color: #fff;
     }
 
     .feature-card p {
       color: var(--text-muted);
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       line-height: 1.6;
     }
 
     /* Gesture Showcase Grid */
     .gesture-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-      margin-top: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.15rem;
+      margin-top: 1.5rem;
     }
 
     .gesture-card {
       background: #0f172a;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.25rem;
+      padding: 1.15rem;
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.9rem;
     }
 
     .gesture-symbol {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       background: rgba(6, 182, 212, 0.12);
       border: 1px solid rgba(6, 182, 212, 0.3);
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 900;
       color: var(--accent);
       flex-shrink: 0;
@@ -549,45 +637,43 @@
     }
 
     .gesture-desc p {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
     /* Download Gate Section with PIN */
     .download-section {
       background: linear-gradient(180deg, var(--bg-dark), #030712);
-      padding: 6rem 1.5rem;
+      padding: 5.5rem 1.5rem;
       border-top: 1px solid var(--border);
     }
 
     .download-box {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 3.5rem 2.5rem;
+      padding: 3.25rem 2.25rem;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
       text-align: center;
-      position: relative;
     }
 
-    /* PIN Lock Overlay Screen */
     .pin-lock-container {
       max-width: 460px;
       margin: 0 auto;
     }
 
     .lock-icon {
-      font-size: 3.2rem;
-      margin-bottom: 1.2rem;
+      font-size: 3rem;
+      margin-bottom: 1rem;
     }
 
     .pin-input-group {
       display: flex;
       justify-content: center;
       gap: 0.75rem;
-      margin: 1.75rem 0;
+      margin: 1.65rem 0;
     }
 
     .pin-digit {
@@ -600,7 +686,6 @@
       font-weight: 800;
       text-align: center;
       color: var(--accent);
-      outline: none;
       transition: all 0.2s;
     }
 
@@ -610,27 +695,18 @@
     }
 
     .pin-hint {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
-      margin-bottom: 1.5rem;
-    }
-
-    .pin-hint span.code {
-      color: var(--accent);
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      background: rgba(6, 182, 212, 0.1);
-      padding: 0.1rem 0.4rem;
-      border-radius: 4px;
+      margin-bottom: 1.25rem;
     }
 
     .btn-unlock {
       background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #fff;
       border: none;
-      padding: 0.85rem 2.5rem;
+      padding: 0.85rem 2.4rem;
       border-radius: 10px;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
@@ -647,28 +723,21 @@
     }
 
     @keyframes shake {
-
-      0%,
-      100% {
+      0%, 100% {
         transform: translateX(0);
       }
-
-      20%,
-      60% {
+      20%, 60% {
         transform: translateX(-8px);
       }
-
-      40%,
-      80% {
+      40%, 80% {
         transform: translateX(8px);
       }
     }
 
-    /* Unlocked Downloads Display */
     .download-grid {
       display: none;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.75rem;
+      gap: 1.5rem;
       margin-top: 2rem;
       text-align: left;
     }
@@ -677,7 +746,7 @@
       background: #0f172a;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.75rem;
+      padding: 1.65rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -701,7 +770,7 @@
     }
 
     .platform-header h3 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: #fff;
     }
 
@@ -709,7 +778,7 @@
       font-size: 0.84rem;
       color: var(--text-muted);
       margin-bottom: 1.25rem;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .btn-download-file {
@@ -720,7 +789,7 @@
       border-radius: 8px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -736,6 +805,8 @@
       display: none;
       align-items: center;
       justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
       background: rgba(16, 185, 129, 0.15);
       border: 1px solid rgba(16, 185, 129, 0.4);
       color: #34d399;
@@ -753,16 +824,64 @@
       padding: 0.3rem 0.75rem;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Contact & Support Section */
+    .contact-card {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.25rem;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .contact-card h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+    }
+
+    .contact-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      color: #38bdf8;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-email:hover {
+      background: rgba(6, 182, 212, 0.25);
+      color: #fff;
+      transform: translateY(-2px);
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 3rem 1.5rem;
+      padding: 2.75rem 1.5rem;
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      line-height: 1.8;
     }
 
     footer a {
@@ -770,30 +889,60 @@
       text-decoration: none;
     }
 
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .copyright-note {
+      margin-top: 0.45rem;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
     @media (max-width: 868px) {
+      .hero {
+        padding-top: 3.25rem;
+      }
+
       .hero h1 {
-        font-size: 2.25rem;
+        font-size: 2.1rem;
+      }
+
+      .nav-container {
+        justify-content: center;
+      }
+
+      .nav-right {
+        justify-content: center;
       }
 
       .mockup-panes-grid {
         grid-template-columns: 1fr;
       }
 
+      .gesture-indicator-demo {
+        position: static;
+        transform: none;
+        margin: 0.75rem;
+        max-width: none;
+      }
+
       .download-box {
-        padding: 2.5rem 1.5rem;
+        padding: 2.25rem 1.25rem;
       }
     }
   </style>
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link" data-i18n="skip_link">跳至主要內容</a>
 
   <!-- Top Header Navigation -->
   <header>
     <div class="nav-container">
       <a href="#" class="logo-badge">
-        <div class="logo-icon" style="background: transparent; box-shadow: none; width: 42px; height: 42px;">
-          <svg viewBox="0 0 100 100" width="42" height="42" xmlns="http://www.w3.org/2000/svg">
+        <div class="logo-icon">
+          <svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
             <rect x="6" y="6" width="88" height="88" rx="22" fill="#EBF5FF" stroke="#5EA0E6" stroke-width="4" />
             <rect x="26" y="16" width="56" height="46" rx="10" fill="#FFF5F8" stroke="#34435E" stroke-width="3.5" />
             <rect x="26" y="16" width="56" height="12" rx="6" fill="#FFBDD2" stroke="#34435E" stroke-width="3" />
@@ -820,446 +969,832 @@
         </div>
         <span>MINE</span>
       </a>
-      <div class="nav-links">
-        <a href="#features" class="nav-link">核心特色</a>
-        <a href="#comparison" class="nav-link">優勢比較</a>
-        <a href="#gestures" class="nav-link">手勢一覽</a>
-        <a href="#download" class="btn-nav-download">立即下載</a>
+
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features" class="nav-link" data-i18n="nav_features">核心特色</a>
+          <a href="#comparison" class="nav-link" data-i18n="nav_compare">優勢比較</a>
+          <a href="#gestures" class="nav-link" data-i18n="nav_gestures">手勢一覽</a>
+          <a href="#contact" class="nav-link" data-i18n="nav_contact">聯絡我們</a>
+          <a href="#download" class="btn-nav-download" data-i18n="nav_download">立即下載</a>
+        </nav>
+
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="zh-TW" aria-pressed="true" onclick="applyLanguage('zh-TW', true)">繁中</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" onclick="applyLanguage('en', true)">EN</button>
+          <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false" onclick="applyLanguage('ja', true)">日本語</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-tag">
-      <span>🚀</span> 純 Rust 原生打造・僅約 3.2 MB 的極致全能檔案總管
-    </div>
-    <h1>
-      超多視窗自由排列・<span class="gradient">滑鼠手勢極速操控</span><br>
-      內建即時修圖裁切與影片剪輯的一站式檔案工作台
-    </h1>
-    <p>
-      單一綠色免安裝執行檔僅約 <strong>3.2～3.4 MB</strong>，開 10+ 個子視窗記憶體依然輕盈流暢。<br>
-      結合<strong>無限制多視窗自由並排</strong>、<strong>自訂滑鼠右鍵手勢</strong>、<strong>預覽窗格即時圖片裁切／塗抹抹除／克隆圖章</strong>、<strong>HEIC 批次轉 JPG/PNG</strong> 與<strong>影片 A-B 循環・無損秒剪・另存影格</strong>，深度適配 Windows 10/11、macOS (Apple Silicon) 與 Linux。
-    </p>
-    <div class="hero-cta">
-      <a href="#download" class="btn-primary">
-        <span>⚡</span> 前往下載中心 (v3.0.1)
-      </a>
-      <a href="#features" class="btn-secondary">
-        <span>✨</span> 探索全能特色與影音處理
-      </a>
-    </div>
-
-    <!-- Interactive App UI Mockup -->
-    <div class="mockup-container">
-      <div class="mockup-window-header">
-        <div class="window-dots">
-          <div class="dot dot-red"></div>
-          <div class="dot dot-yellow"></div>
-          <div class="dot dot-green"></div>
-        </div>
-        <div class="window-title">MINE - Multiple Interface Next-gen Explorer (Multi-Window Workspace)</div>
-        <div style="font-size: 0.8rem; color: #64748b; font-family: 'JetBrains Mono', monospace;">RAM: 24.8 MB</div>
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-tag">
+        <span aria-hidden="true">🚀</span>
+        <span data-i18n="hero_badge">純 Rust 原生打造・僅約 6–8 MB（壓縮包 3.4–3.6 MB）</span>
       </div>
-      <div class="mockup-toolbar">
-        <div class="mockup-tool-btn">⬅ 上一頁</div>
-        <div class="mockup-tool-btn">➡ 下一頁</div>
-        <div class="mockup-tool-btn">⬆ 上一層</div>
-        <div class="mockup-tool-btn active">➕ 開新視窗</div>
-        <div class="mockup-tool-btn">⬌ 左右並排</div>
-        <div class="mockup-tool-btn">田 智慧網格</div>
-        <div class="mockup-tool-btn">◧ 左側欄</div>
-        <div class="mockup-tool-btn">◨ 預覽窗</div>
-        <div class="mockup-tool-btn">🌙 暗色 / ☀ 亮色</div>
-        <div class="mockup-tool-btn" style="margin-left: auto;">🔍 全域強化搜尋 (Ctrl+F)</div>
+      <h1 data-i18n-html="hero_title">
+        無限制多視窗自由分割・<span class="gradient">滑鼠手勢極速操控</span><br>
+        內建修圖、動圖與影片剪輯的一站式檔案工作台
+      </h1>
+      <p data-i18n-html="hero_desc">
+        <strong>v3.0.1</strong> 專為跨平台重度效率打造：結合<strong>多視窗自由排列</strong>、<strong>滑鼠手勢</strong>、<strong>大圖檢視與修圖工作室</strong>、<strong>完整串流動圖播放與轉影片</strong>、<strong>免解壓 ZIP 瀏覽</strong>、<strong>檔案暫存架</strong>與<strong>佔用程式偵測</strong>，原生支援 Windows 10/11、macOS (Apple Silicon) 與 Linux。
+      </p>
+      <div class="hero-cta">
+        <a href="#download" class="btn-primary">
+          <span aria-hidden="true">⚡</span>
+          <span data-i18n="hero_cta_dl">前往下載中心 (v3.0.1)</span>
+        </a>
+        <a href="#features" class="btn-secondary">
+          <span aria-hidden="true">✨</span>
+          <span data-i18n="hero_cta_feat">探索 v3.0.1 全功能</span>
+        </a>
       </div>
 
-      <!-- 3 Tiled Child Panes Mockup -->
-      <div class="mockup-panes-grid">
-        <!-- Pane 1: Code Project -->
-        <div class="mockup-pane active-pane">
-          <div class="pane-header active">
-            <span>📁 [1] Web_Project</span>
-            <span>🗖 ✕</span>
+      <!-- Interactive App UI Mockup -->
+      <div class="mockup-container">
+        <div class="mockup-window-header">
+          <div class="window-dots" aria-hidden="true">
+            <div class="dot dot-red"></div>
+            <div class="dot dot-yellow"></div>
+            <div class="dot dot-green"></div>
           </div>
-          <div class="pane-addr-bar">C:\Projects\Web_Project</div>
-          <div class="pane-file-list">
-            <div class="file-row selected">
-              <div class="file-name"><span>📁</span> src</div>
-              <div class="file-size">目錄</div>
+          <div class="window-title">MINE v3.0.1 — Multiple Interface Next-gen Explorer</div>
+          <div style="font-size: 0.78rem; color: #94a3b8; font-family: 'JetBrains Mono', monospace;">Zero Idle Cost</div>
+        </div>
+        <div class="mockup-toolbar">
+          <div class="mockup-tool-btn" data-i18n="mock_back">⬅ 上一頁</div>
+          <div class="mockup-tool-btn" data-i18n="mock_fwd">➡ 下一頁</div>
+          <div class="mockup-tool-btn" data-i18n="mock_up">⬆ 上一層</div>
+          <div class="mockup-tool-btn active" data-i18n="mock_new">➕ 開新視窗</div>
+          <div class="mockup-tool-btn" data-i18n="mock_tile">⬌ 左右並排</div>
+          <div class="mockup-tool-btn" data-i18n="mock_grid">田 智慧網格</div>
+          <div class="mockup-tool-btn" data-i18n="mock_shelf">🧺 暫存架</div>
+          <div class="mockup-tool-btn" data-i18n="mock_preview">◨ 預覽窗</div>
+          <div class="mockup-tool-btn" style="margin-left: auto;" data-i18n="mock_search">🔍 強化搜尋 (Ctrl+F)</div>
+        </div>
+
+        <div class="mockup-panes-grid">
+          <div class="mockup-pane active-pane">
+            <div class="pane-header active">
+              <span>📁 [1] Photos_RAW</span>
+              <span aria-hidden="true">🗖 ✕</span>
             </div>
-            <div class="file-row">
-              <div class="file-name"><span>📄</span> Cargo.toml</div>
-              <div class="file-size">1.2 KB</div>
-            </div>
-            <div class="file-row">
-              <div class="file-name"><span>📄</span> README.md</div>
-              <div class="file-size">4.8 KB</div>
-            </div>
-            <div class="file-row">
-              <div class="file-name"><span>⚙</span> build.sh</div>
-              <div class="file-size">820 B</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Pane 2: Design Assets -->
-        <div class="mockup-pane">
-          <div class="pane-header">
-            <span>📁 [2] Design_Assets</span>
-            <span>🗖 ✕</span>
-          </div>
-          <div class="pane-addr-bar">D:\Workspace\Design_Assets</div>
-          <div class="pane-file-list">
-            <div class="file-row">
-              <div class="file-name"><span>📁</span> UI_Components</div>
-              <div class="file-size">目錄</div>
-            </div>
-            <div class="file-row">
-              <div class="file-name"><span>🖼</span> cover_banner.png</div>
-              <div class="file-size">2.4 MB</div>
-            </div>
-            <div class="file-row">
-              <div class="file-name"><span>🎨</span> theme_tokens.json</div>
-              <div class="file-size">18 KB</div>
-            </div>
-            <div class="file-row">
-              <div class="file-name"><span>📄</span> typography_spec.md</div>
-              <div class="file-size">14 KB</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Pane 3: Archive & Releases -->
-        <div class="mockup-pane">
-          <div class="pane-header">
-            <span>📁 [3] Release_Builds</span>
-            <span>🗖 ✕</span>
-          </div>
-          <div class="pane-addr-bar">E:\Releases\2026_Q4</div>
-          <div class="pane-file-list">
-            <div class="file-row">
-              <div class="file-name"><span>📁</span> installers</div>
-              <div class="file-size">目錄</div>
-            </div>
-            <div class="file-row">
-              <div class="file-name"><span>📦</span> app_portable_x64.zip</div>
-              <div class="file-size">4.8 MB</div>
-            </div>
-            <div class="file-row">
-              <div class="file-name"><span>📊</span> benchmark_report.csv</div>
-              <div class="file-size">640 KB</div>
-            </div>
-            <div class="file-row" style="color:#10b981; font-size: 0.7rem; padding-top: 0.5rem;">
-              ⚡ 非同步 I/O 引擎就緒 (支援八方向邊框自由縮放與跨視窗拖曳)
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Gesture Floating Overlay HUD Demo -->
-      <div class="gesture-indicator-demo">
-        <div class="gesture-arrow">➡</div>
-        <div class="gesture-text">
-          滑鼠右鍵手勢已辨識：前往下一頁 (Navigate Forward) ｜ 預覽窗格支援圖片塗抹抹除・裁切・影片 A-B 循環剪輯
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Comparison Table -->
-  <section id="comparison" class="section-container">
-    <div class="section-title">
-      <h2>為什麼選擇 MINE？全方位碾壓傳統檔案總管</h2>
-      <p>不用安裝龐大修圖與轉檔軟體，在 3.2 MB 的極速檔案總管內一次搞定管理、看圖、抹除、剪輯與手機傳輸</p>
-    </div>
-
-    <div class="table-card">
-      <table>
-        <thead>
-          <tr>
-            <th>核心能力指標</th>
-            <th>系統內建檔案總管 (Explorer / Finder)</th>
-            <th class="col-mine">🚀 MINE (Multiple Interface Next-gen Explorer)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>多視窗排列與操作彈性</strong></td>
-            <td>僅限單視窗分頁或雙欄貼齊</td>
-            <td class="col-mine">無限制子視窗開啟！支援<strong>左右並排、上下並排、智慧網格、重疊層疊、自由拖放與八方向邊框自由縮放</strong></td>
-          </tr>
-          <tr>
-            <td><strong>滑鼠右鍵手勢與快速定位</strong></td>
-            <td>❌ 無支援</td>
-            <td class="col-mine">✅ 霓虹軌跡 HUD 即時辨識手勢 + 右鍵滾輪瞬跳首尾 + 跨視窗左鍵直接拖曳搬移</td>
-          </tr>
-          <tr>
-            <td><strong>即時圖片裁切・塗抹抹除・克隆圖章</strong></td>
-            <td>❌ 需另開大型修圖軟體</td>
-            <td class="col-mine">✨ <strong>預覽窗格內建</strong>自由／比例裁切、塗抹標記智慧抹除（Telea 演算法）與柔邊克隆圖章，支援 JPG 壓縮率與縮放比例設定</td>
-          </tr>
-          <tr>
-            <td><strong>HEIC / HEIF 原生預覽與轉檔</strong></td>
-            <td>縮圖或轉檔需依賴額外外掛</td>
-            <td class="col-mine">🖼 系統硬解高速預覽與縮圖，支援右鍵<strong>單選／批次轉為 JPG / PNG</strong>（可調品質與縮放大小）</td>
-          </tr>
-          <tr>
-            <td><strong>影片硬解預覽・剪輯・A-B 循環・截圖</strong></td>
-            <td>❌ 僅能呼叫外部播放器</td>
-            <td class="col-mine">🎬 顯示原始解析度、<strong>重複／A-B 循環播放</strong>、<strong>秒級無損快速剪輯（支援精準重編）</strong>與<strong>一鍵另存目前影格</strong></td>
-          </tr>
-          <tr>
-            <td><strong>手機傳輸 (MTP) 與多核心搜尋</strong></td>
-            <td>搜尋緩慢、跨裝置搬移不便</td>
-            <td class="col-mine">📱 Windows 原生手機 USB (MTP) 與 SMB 網路磁碟整合 + 多核心平行搜尋（支援內文檢索與條件一鍵全選）</td>
-          </tr>
-          <tr>
-            <td><strong>軟體體積與系統資源</strong></td>
-            <td>肥大耗資源、切換易卡頓</td>
-            <td class="col-mine">⚡ <strong>3.2～3.4 MB 綠色免安裝</strong>（純 Rust + GPU 硬體加速，沙盒防崩潰，日常運作僅數十 MB 記憶體）</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- Core Features Grid -->
-  <section id="features" class="section-container" style="padding-top: 1rem;">
-    <div class="section-title">
-      <h2>極致便利的核心功能矩陣</h2>
-      <p>專為重度工作流、攝影整理、影音素材與極速多工效率而設計</p>
-    </div>
-
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon">田</div>
-        <h3>超多視窗自由排列與八方向縮放</h3>
-        <p>可同時開啟 2、4、6、9+ 個子視窗，一鍵切換<strong>左右並排、上下並排、智慧網格、重疊層疊或自由拖放</strong>；每個視窗皆可八方向邊框縮放，跨視窗拖曳瞬間搬移或複製檔案，還支援自訂工作區群組保存。</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">🖱️</div>
-        <h3>滑鼠右鍵手勢與全域快捷操作</h3>
-        <p>按住滑鼠右鍵劃出軌跡即可瞬間完成返回、前進、上一層、開新視窗、關閉或切換網格；按住右鍵＋滾輪可瞬跳清單首尾，手勢軌跡與動作皆可在設定中自由自訂。</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">🖌️</div>
-        <h3>預覽窗格即時抹除、克隆與圖片裁切</h3>
-        <p>點選圖片即可在右側預覽區直接裁切（自由／1:1／4:3／16:9／9:16），更內建<strong>塗抹標記智慧抹除</strong>與<strong>克隆圖章（Alt 取樣覆蓋）</strong>輕鬆去除浮水印或雜物，存檔前可自訂 JPG 壓縮率與尺寸縮放比例。</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">🎬</div>
-        <h3>影片剪輯、A-B 循環播放與另存影格</h3>
-        <p>硬體加速原生播放並顯示<strong>影片原始解析度</strong>，支援<strong>單曲循環／A-B 區間循環預覽</strong>、設定起終點一鍵<strong>無損極速裁切（亦支援精準重編）</strong>，以及隨時擷取高畫質靜態影格另存圖片。</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">🖼️</div>
-        <h3>iPhone HEIC 高效看圖與批次轉 JPG/PNG</h3>
-        <p>透過系統原生引擎無痛載入 HEIC/HEIF 縮圖與大圖預覽；選取單張或多張照片按右鍵，即可<strong>批次轉存為 JPG 或高壓縮 PNG</strong>，並自由調整壓縮品質與輸出縮放比例，絕不覆蓋原檔。</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">🔍</div>
-        <h3>多核心極速檢索與條件自動勾選</h3>
-        <p>內建多執行緒平行搜尋引擎，支援模糊比對、正規表達式、檔案大小過濾（如 <code>&gt;10MB</code>）與檔案內文檢索，按下 Enter 即可一鍵自動勾選相符檔案，大幅加速整批整理效率。</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">📱</div>
-        <h3>手機 USB 直連與區域網路磁碟整合</h3>
-        <p>自動辨識系統磁碟即時可用空間、SMB 網路芳鄰磁碟機，Windows 版更支援 USB 連接手機（MTP）直接瀏覽、傳檔與檢視原生系統內容視窗，外接裝置也能多視窗輕鬆對拷。</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">⚡</div>
-        <h3>3.2 MB 純 Rust 極輕量與綠色便攜</h3>
-        <p>零肥大依賴，單一執行檔僅約 3.2～3.4 MB！採用非同步 I/O 與沙盒隔離防止壞檔閃退，支援 4K High-DPI 與多種主題（午夜藍、暗色、亮色），設定全部存於可攜式 JSON 隨插即用。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Mouse Gestures Showcase -->
-  <section id="gestures" class="section-container" style="padding-top: 1rem;">
-    <div class="section-title">
-      <h2>預設滑鼠手勢一覽 (按住右鍵拖曳)</h2>
-      <p>支援在設定介面自由自訂更多手勢組合與動作</p>
-    </div>
-
-    <div class="gesture-grid">
-      <div class="gesture-card">
-        <div class="gesture-symbol">←</div>
-        <div class="gesture-desc">
-          <h4>返回上一頁</h4>
-          <p>按住右鍵往左滑動</p>
-        </div>
-      </div>
-      <div class="gesture-card">
-        <div class="gesture-symbol">→</div>
-        <div class="gesture-desc">
-          <h4>前往下一頁</h4>
-          <p>按住右鍵往右滑動</p>
-        </div>
-      </div>
-      <div class="gesture-card">
-        <div class="gesture-symbol">↑</div>
-        <div class="gesture-desc">
-          <h4>回到上一層目錄</h4>
-          <p>按住右鍵往上滑動</p>
-        </div>
-      </div>
-      <div class="gesture-card">
-        <div class="gesture-symbol">↓</div>
-        <div class="gesture-desc">
-          <h4>開啟新並排視窗</h4>
-          <p>按住右鍵往下滑動</p>
-        </div>
-      </div>
-      <div class="gesture-card">
-        <div class="gesture-symbol">↓→</div>
-        <div class="gesture-desc">
-          <h4>關閉目前視窗</h4>
-          <p>按住右鍵先下後右 (L型)</p>
-        </div>
-      </div>
-      <div class="gesture-card">
-        <div class="gesture-symbol">↓←</div>
-        <div class="gesture-desc">
-          <h4>恢復已關閉視窗</h4>
-          <p>按住右鍵先下後左</p>
-        </div>
-      </div>
-      <div class="gesture-card">
-        <div class="gesture-symbol">↑←</div>
-        <div class="gesture-desc">
-          <h4>智慧網格並排</h4>
-          <p>按住右鍵先上後左</p>
-        </div>
-      </div>
-      <div class="gesture-card">
-        <div class="gesture-symbol" style="font-size: 1.2rem; white-space: nowrap;">🖱️↕</div>
-        <div class="gesture-desc">
-          <h4>捲動至列表開頭/結尾</h4>
-          <p>按住右鍵同時滾動滾輪</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Download Section with PIN Gate -->
-  <section id="download" class="download-section">
-    <div class="download-box">
-      <!-- Unlocked Status Banner -->
-      <div id="unlockedBanner" class="unlocked-banner">
-        <span>✅ 已通過身分驗證，所有下載連結已就緒！</span>
-        <button class="btn-relock" onclick="lockDownload()">重新鎖定 🔒</button>
-      </div>
-
-      <!-- PIN Lock View -->
-      <div id="pinLockView" class="pin-lock-container">
-        <div class="lock-icon">🔐</div>
-        <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">MINE 下載中心安全驗證</h2>
-        <p class="pin-hint">請輸入 4 位數存取 PIN 碼以解鎖下載</p>
-
-        <div class="pin-input-group" id="pinGroup">
-          <input type="password" maxlength="1" class="pin-digit" autofocus>
-          <input type="password" maxlength="1" class="pin-digit">
-          <input type="password" maxlength="1" class="pin-digit">
-          <input type="password" maxlength="1" class="pin-digit">
-        </div>
-
-        <button class="btn-unlock" onclick="verifyPin()">解鎖並顯示下載 🔓</button>
-        <p id="errorMsg" style="color: var(--danger); font-size: 0.88rem; margin-top: 1rem; display: none;">
-          ❌ PIN 碼錯誤，請重新輸入！
-        </p>
-      </div>
-
-      <!-- Unlocked Download Cards -->
-      <div id="downloadCardsView" class="download-grid">
-        <!-- Windows Card -->
-        <div class="download-card">
-          <div>
-            <div class="platform-header">
-              <div class="platform-icon">🪟</div>
-              <div>
-                <h3>Windows 10 / 11 (x64)</h3>
-                <span style="font-size: 0.75rem; color:#38bdf8;">v3.0.1 綠色免安裝 ＋ 安裝腳本</span>
+            <div class="pane-addr-bar">~/Pictures/2026_Trip</div>
+            <div class="pane-file-list">
+              <div class="file-row selected">
+                <div class="file-name"><span aria-hidden="true">🖼</span> IMG_1746.CR2</div>
+                <div class="file-size">24.8 MB</div>
+              </div>
+              <div class="file-row">
+                <div class="file-name"><span aria-hidden="true">🖼</span> IMG_1746.HEIC</div>
+                <div class="file-size">2.1 MB</div>
+              </div>
+              <div class="file-row">
+                <div class="file-name"><span aria-hidden="true">🎞</span> dance_loop.webp</div>
+                <div class="file-size">6.4 MB</div>
+              </div>
+              <div class="file-row">
+                <div class="file-name"><span aria-hidden="true">🎬</span> clip_4k.mp4</div>
+                <div class="file-size">84.2 MB</div>
               </div>
             </div>
-            <div class="download-meta">
-              • 格式: ZIP 整合包 (3.6 MB)<br>
-              • 檔案: <code>MINE_v3.0.1_Windows_x64.zip</code><br>
-              • 內含: <code>MINE_v3.0.1/mine.exe</code> + 乾淨安裝/解除安裝腳本<br>
-              • 特色: 隨插即用，零系統依賴
-            </div>
           </div>
-          <a href="downloads/MINE_v3.0.1_Windows_x64.zip?v=3.0.1" class="btn-download-file">
-            <span>📥</span> 下載 Windows 整合包 (v3.0.1)
-          </a>
-        </div>
 
-        <!-- macOS Card -->
-        <div class="download-card">
-          <div>
-            <div class="platform-header">
-              <div class="platform-icon">🍎</div>
-              <div>
-                <h3>macOS (Apple Silicon)</h3>
-                <span style="font-size: 0.75rem; color:#38bdf8;">v3.0.1 M1 / M2 / M3 / M4 原生版</span>
+          <div class="mockup-pane">
+            <div class="pane-header">
+              <span>📦 [2] archive.zip</span>
+              <span aria-hidden="true">🗖 ✕</span>
+            </div>
+            <div class="pane-addr-bar">mine-zip://~/Downloads/archive.zip!</div>
+            <div class="pane-file-list">
+              <div class="file-row">
+                <div class="file-name"><span aria-hidden="true">📁</span> docs/</div>
+                <div class="file-size" data-i18n="mock_dir">目錄</div>
+              </div>
+              <div class="file-row">
+                <div class="file-name"><span aria-hidden="true">📄</span> readme.md</div>
+                <div class="file-size">4.8 KB</div>
+              </div>
+              <div class="file-row">
+                <div class="file-name"><span aria-hidden="true">🖼</span> banner.png</div>
+                <div class="file-size">1.9 MB</div>
+              </div>
+              <div class="file-row">
+                <div class="file-name"><span aria-hidden="true">⚙</span> release.json</div>
+                <div class="file-size">1.2 KB</div>
               </div>
             </div>
-            <div class="download-meta">
-              • 格式: ZIP 封裝 (3.4 MB)<br>
-              • 檔案: <code>MINE_v3.0.1_macOS_ARM64.zip</code><br>
-              • 內含: <code>MINE.app</code> 原生應用程式<br>
-              • 特色: 極致能效，瞬間啟動
-            </div>
           </div>
-          <a href="downloads/MINE_v3.0.1_macOS_ARM64.zip?v=3.0.1" class="btn-download-file">
-            <span>📥</span> 下載 macOS 原生版 (v3.0.1)
-          </a>
-        </div>
 
-        <!-- Linux Card -->
-        <div class="download-card">
-          <div>
-            <div class="platform-header">
-              <div class="platform-icon">🐧</div>
-              <div>
-                <h3>Linux / 開放源碼</h3>
-                <span style="font-size: 0.75rem; color:#38bdf8;">v3.0.1 跨發行版極速建置包</span>
+          <div class="mockup-pane">
+            <div class="pane-header">
+              <span>📁 [3] Exports</span>
+              <span aria-hidden="true">🗖 ✕</span>
+            </div>
+            <div class="pane-addr-bar">D:\Exports\2026_Q4</div>
+            <div class="pane-file-list">
+              <div class="file-row">
+                <div class="file-name"><span aria-hidden="true">🎬</span> dance_loop.mp4</div>
+                <div class="file-size">3.2 MB</div>
+              </div>
+              <div class="file-row">
+                <div class="file-name"><span aria-hidden="true">🖼</span> IMG_1746_g7x2.jpg</div>
+                <div class="file-size">1.4 MB</div>
+              </div>
+              <div class="file-row">
+                <div class="file-name"><span aria-hidden="true">🔒</span> draft.xlsx</div>
+                <div class="file-size">640 KB</div>
+              </div>
+              <div class="file-row" style="color:#10b981; font-size: 0.72rem; padding-top: 0.45rem;" data-i18n="mock_status">
+                ⚡ 4 執行緒平行小檔複製・免解壓 ZIP 瀏覽就緒
               </div>
             </div>
-            <div class="download-meta">
-              • 格式: TAR.GZ 源碼包 (786 KB)<br>
-              • 檔案: <code>MINE_v3.0.1_Linux_Source.tar.gz</code><br>
-              • 支援: Ubuntu, Fedora, Arch 等<br>
-              • 一鍵建置: <code>cargo build --release</code>
-            </div>
           </div>
-          <a href="downloads/MINE_v3.0.1_Linux_Source.tar.gz?v=3.0.1" class="btn-download-file">
-            <span>📥</span> 下載 Linux 源碼包 (v3.0.1)
-          </a>
+        </div>
+
+        <div class="gesture-indicator-demo">
+          <div class="gesture-arrow" aria-hidden="true">➡</div>
+          <div class="gesture-text" data-i18n="mock_gesture">
+            右鍵手勢已辨識：前往下一頁 ｜ 雙擊 ZIP 直接瀏覽・內建修圖與動圖轉 MP4
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Core Features Grid -->
+    <section id="features" class="section-container" style="padding-top: 1.5rem;">
+      <div class="section-title">
+        <h2 data-i18n="feat_title">核心特色矩陣</h2>
+        <p data-i18n="feat_sub">從多視窗檔案調度到影音修圖，一個超輕量原生程式全部搞定</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">田</div>
+          <h3 data-i18n="f1_title">無限制多視窗 MDI 分割</h3>
+          <p data-i18n="f1_desc">自由開啟多個獨立子視窗，一鍵切換左右／上下並排、智慧網格、層疊與自由拖放；支援八方向邊框縮放與跨視窗直接拖曳搬移。</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🖱️</div>
+          <h3 data-i18n="f2_title">滑鼠右鍵手勢與快速定位</h3>
+          <p data-i18n="f2_desc">按住右鍵劃出軌跡即完成返回、上一層、開新視窗、關閉或智慧網格；按住右鍵＋滾輪瞬跳清單首尾，並可自訂手勢動作。</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🎨</div>
+          <h3 data-i18n="f3_title">大圖檢視與修圖工作室</h3>
+          <p data-i18n="f3_desc">內建高速大圖瀏覽、裁切、自由旋轉／左右翻轉、塗抹抹除、克隆圖章、RGB 曲線、自動調色、明度柔膚、閃光 G7×2 濾鏡及 .lrtemplate / .xmp 預設匯入。</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🎬</div>
+          <h3 data-i18n="f4_title">完整動圖播放與影音工具</h3>
+          <p data-i18n="f4_desc">串流引擎完整循環播放 GIF / APNG / 動態 WebP 不再截斷，支援動圖轉 MP4 / MOV / WebM、影片 A-B 循環、無損快剪與一鍵另存影格。</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🖼️</div>
+          <h3 data-i18n="f5_title">HEIC / 相機 RAW 預覽與轉檔</h3>
+          <p data-i18n="f5_desc">原生硬解 HEIC/HEIF 縮圖與 JPEG 加速快取，支援 CR2 等相機 RAW 預覽，右鍵即可單選或批次轉存 JPG / PNG（可調壓縮率與縮放）。</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">📦</div>
+          <h3 data-i18n="f6_title">免解壓 ZIP 瀏覽與暫存架</h3>
+          <p data-i18n="f6_desc">雙擊 .zip 像資料夾一樣直接瀏覽、預覽與選擇性安全解壓（防 zip-slip）。可收合「檔案暫存架」讓你跨資料夾集中搬運與批次轉檔。</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🔒</div>
+          <h3 data-i18n="f7_title">佔用偵測・平行複製・檢視記憶</h3>
+          <p data-i18n="f7_desc">刪檔失敗一鍵查詢是誰鎖住檔案（支援二次確認終止）。大量小檔自動啟用 4 執行緒平行複製，並獨立記憶各資料夾檢視與排序偏好。</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">⚡</div>
+          <h3 data-i18n="f8_title">極輕量跨平台・隨插即用</h3>
+          <p data-i18n="f8_desc">原生支援 Windows 10/11、macOS Apple Silicon 與 Linux。可攜式 JSON 設定，支援多核心搜尋、MTP 手機與 SMB 網路磁碟，閒置零負擔。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section id="comparison" class="section-container" style="padding-top: 1.5rem;">
+      <div class="section-title">
+        <h2 data-i18n="cmp_title">為什麼選擇 MINE？</h2>
+        <p data-i18n="cmp_sub">把多視窗檔案總管與日常修圖剪輯工作流，濃縮進一個僅數 MB 的極速原生程式</p>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="cmp_col_feat">能力指標</th>
+              <th scope="col" data-i18n="cmp_col_os">系統內建 (Explorer / Finder)</th>
+              <th scope="col" class="col-mine" data-i18n="cmp_col_mine">MINE v3.0.1</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong data-i18n="cmp_r1_k">多視窗排列</strong></td>
+              <td data-i18n="cmp_r1_o">單視窗分頁或雙欄</td>
+              <td class="col-mine" data-i18n="cmp_r1_m">無限制 MDI 子視窗、智慧網格、自由拖放與八方向縮放</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="cmp_r2_k">操作效率</strong></td>
+              <td data-i18n="cmp_r2_o">無滑鼠手勢與暫存架</td>
+              <td class="col-mine" data-i18n="cmp_r2_m">自訂右鍵手勢、右鍵滾輪跳首尾、可收合檔案暫存架、各資料夾獨立檢視記憶</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="cmp_r3_k">看圖與修圖</strong></td>
+              <td data-i18n="cmp_r3_o">需另開修圖軟體</td>
+              <td class="col-mine" data-i18n="cmp_r3_m">內建大圖檢視、裁切／翻轉、塗抹／克隆、RGB 曲線、閃光濾鏡與 LR 預設匯入</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="cmp_r4_k">動圖與影片</strong></td>
+              <td data-i18n="cmp_r4_o">僅基礎預覽</td>
+              <td class="col-mine" data-i18n="cmp_r4_m">完整串流動圖（GIF / APNG / WebP）、動圖轉 MP4/MOV/WebM、影片 A-B 循環與秒剪</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="cmp_r5_k">壓縮檔與系統工具</strong></td>
+              <td data-i18n="cmp_r5_o">刪檔被鎖無解、解壓麻煩</td>
+              <td class="col-mine" data-i18n="cmp_r5_m">免解壓 ZIP 虛擬瀏覽、檔案佔用程式偵測與終止、4 執行緒小檔平行複製</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="cmp_r6_k">跨平台與體積</strong></td>
+              <td data-i18n="cmp_r6_o">單一系統、肥大易卡頓</td>
+              <td class="col-mine" data-i18n="cmp_r6_m">macOS 6.0 MB / Windows 7.8 MB / Linux 源碼包，純 Rust 原生高速</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Mouse Gestures Showcase -->
+    <section id="gestures" class="section-container" style="padding-top: 1.5rem;">
+      <div class="section-title">
+        <h2 data-i18n="ges_title">預設滑鼠手勢一覽</h2>
+        <p data-i18n="ges_sub">按住滑鼠右鍵拖曳即可觸發，亦可於設定中自由自訂</p>
+      </div>
+
+      <div class="gesture-grid">
+        <div class="gesture-card">
+          <div class="gesture-symbol" aria-hidden="true">←</div>
+          <div class="gesture-desc">
+            <h4 data-i18n="g1_t">返回上一頁</h4>
+            <p data-i18n="g1_d">按住右鍵往左滑</p>
+          </div>
+        </div>
+        <div class="gesture-card">
+          <div class="gesture-symbol" aria-hidden="true">→</div>
+          <div class="gesture-desc">
+            <h4 data-i18n="g2_t">前往下一頁</h4>
+            <p data-i18n="g2_d">按住右鍵往右滑</p>
+          </div>
+        </div>
+        <div class="gesture-card">
+          <div class="gesture-symbol" aria-hidden="true">↑</div>
+          <div class="gesture-desc">
+            <h4 data-i18n="g3_t">回到上一層</h4>
+            <p data-i18n="g3_d">按住右鍵往上滑</p>
+          </div>
+        </div>
+        <div class="gesture-card">
+          <div class="gesture-symbol" aria-hidden="true">↓</div>
+          <div class="gesture-desc">
+            <h4 data-i18n="g4_t">開啟新並排視窗</h4>
+            <p data-i18n="g4_d">按住右鍵往下滑</p>
+          </div>
+        </div>
+        <div class="gesture-card">
+          <div class="gesture-symbol" aria-hidden="true">↓→</div>
+          <div class="gesture-desc">
+            <h4 data-i18n="g5_t">關閉目前視窗</h4>
+            <p data-i18n="g5_d">按住右鍵先下後右</p>
+          </div>
+        </div>
+        <div class="gesture-card">
+          <div class="gesture-symbol" aria-hidden="true">↓←</div>
+          <div class="gesture-desc">
+            <h4 data-i18n="g6_t">恢復已關閉視窗</h4>
+            <p data-i18n="g6_d">按住右鍵先下後左</p>
+          </div>
+        </div>
+        <div class="gesture-card">
+          <div class="gesture-symbol" aria-hidden="true">↑←</div>
+          <div class="gesture-desc">
+            <h4 data-i18n="g7_t">智慧網格並排</h4>
+            <p data-i18n="g7_d">按住右鍵先上後左</p>
+          </div>
+        </div>
+        <div class="gesture-card">
+          <div class="gesture-symbol" style="font-size: 1.15rem;" aria-hidden="true">🖱️↕</div>
+          <div class="gesture-desc">
+            <h4 data-i18n="g8_t">捲動至開頭／結尾</h4>
+            <p data-i18n="g8_d">按住右鍵同時滾動滾輪</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section with PIN Gate -->
+    <section id="download" class="download-section">
+      <div class="download-box">
+        <div id="unlockedBanner" class="unlocked-banner">
+          <span data-i18n="dl_unlocked">✅ 已通過身分驗證，所有下載連結已就緒！</span>
+          <button type="button" class="btn-relock" onclick="lockDownload()" data-i18n="dl_relock">重新鎖定 🔒</button>
+        </div>
+
+        <div id="pinLockView" class="pin-lock-container">
+          <div class="lock-icon" aria-hidden="true">🔐</div>
+          <h2 style="font-size: 1.7rem; margin-bottom: 0.45rem;" data-i18n="dl_gate_title">MINE 下載中心安全驗證</h2>
+          <p class="pin-hint" data-i18n="dl_gate_hint">請輸入 4 位數存取 PIN 碼以解鎖下載</p>
+
+          <div class="pin-input-group" id="pinGroup">
+            <input type="password" inputmode="numeric" maxlength="1" class="pin-digit" aria-label="PIN digit 1" autofocus>
+            <input type="password" inputmode="numeric" maxlength="1" class="pin-digit" aria-label="PIN digit 2">
+            <input type="password" inputmode="numeric" maxlength="1" class="pin-digit" aria-label="PIN digit 3">
+            <input type="password" inputmode="numeric" maxlength="1" class="pin-digit" aria-label="PIN digit 4">
+          </div>
+
+          <button type="button" class="btn-unlock" onclick="verifyPin()" data-i18n="dl_gate_btn">解鎖並顯示下載 🔓</button>
+          <p id="errorMsg" role="alert" aria-live="polite" style="color: var(--danger); font-size: 0.88rem; margin-top: 1rem; display: none;" data-i18n="dl_gate_err">
+            ❌ PIN 碼錯誤，請重新輸入！
+          </p>
+        </div>
+
+        <div id="downloadCardsView" class="download-grid">
+          <div class="download-card">
+            <div>
+              <div class="platform-header">
+                <div class="platform-icon" aria-hidden="true">🪟</div>
+                <div>
+                  <h3>Windows 10 / 11 (x64)</h3>
+                  <span style="font-size: 0.76rem; color:#38bdf8;" data-i18n="dl_win_sub">v3.0.1 綠色免安裝 ＋ 安裝腳本</span>
+                </div>
+              </div>
+              <div class="download-meta" data-i18n-html="dl_win_meta">
+                • 格式: ZIP 整合包 (3.6 MB)<br>
+                • 檔案: <code>MINE_v3.0.1_Windows_x64.zip</code><br>
+                • 內含: <code>MINE_v3.0.1/mine.exe</code> + 安裝/解除安裝腳本<br>
+                • 特色: 隨插即用，零系統依賴
+              </div>
+            </div>
+            <a href="downloads/MINE_v3.0.1_Windows_x64.zip?v=3.0.1" class="btn-download-file">
+              <span aria-hidden="true">📥</span>
+              <span data-i18n="dl_win_btn">下載 Windows 版 (v3.0.1)</span>
+            </a>
+          </div>
+
+          <div class="download-card">
+            <div>
+              <div class="platform-header">
+                <div class="platform-icon" aria-hidden="true">🍎</div>
+                <div>
+                  <h3>macOS (Apple Silicon)</h3>
+                  <span style="font-size: 0.76rem; color:#38bdf8;" data-i18n="dl_mac_sub">v3.0.1 M1 / M2 / M3 / M4 原生版</span>
+                </div>
+              </div>
+              <div class="download-meta" data-i18n-html="dl_mac_meta">
+                • 格式: ZIP 封裝 (3.4 MB)<br>
+                • 檔案: <code>MINE_v3.0.1_macOS_ARM64.zip</code><br>
+                • 內含: <code>MINE.app</code> 原生應用程式<br>
+                • 特色: 極致能效，瞬間啟動
+              </div>
+            </div>
+            <a href="downloads/MINE_v3.0.1_macOS_ARM64.zip?v=3.0.1" class="btn-download-file">
+              <span aria-hidden="true">📥</span>
+              <span data-i18n="dl_mac_btn">下載 macOS 版 (v3.0.1)</span>
+            </a>
+          </div>
+
+          <div class="download-card">
+            <div>
+              <div class="platform-header">
+                <div class="platform-icon" aria-hidden="true">🐧</div>
+                <div>
+                  <h3>Linux</h3>
+                  <span style="font-size: 0.76rem; color:#38bdf8;" data-i18n="dl_lin_sub">v3.0.1 跨發行版建置包</span>
+                </div>
+              </div>
+              <div class="download-meta" data-i18n-html="dl_lin_meta">
+                • 格式: TAR.GZ 建置包 (786 KB)<br>
+                • 檔案: <code>MINE_v3.0.1_Linux_Source.tar.gz</code><br>
+                • 支援: Ubuntu, Fedora, Arch 等<br>
+                • 建置指令: <code>cargo build --release</code>
+              </div>
+            </div>
+            <a href="downloads/MINE_v3.0.1_Linux_Source.tar.gz?v=3.0.1" class="btn-download-file">
+              <span aria-hidden="true">📥</span>
+              <span data-i18n="dl_lin_btn">下載 Linux 版 (v3.0.1)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Support Section -->
+    <section id="contact" class="section-container">
+      <div class="contact-card">
+        <h2 data-i18n="contact_title">客服與意見回饋</h2>
+        <p data-i18n="contact_desc">若在使用過程中遇到問題、功能建議、商務合作或授權洽詢，歡迎來信聯絡我們：</p>
+        <a href="mailto:aiohlala.info@gmail.com" class="btn-email">
+          <span aria-hidden="true">✉️</span>
+          <span>aiohlala.info@gmail.com</span>
+        </a>
+      </div>
+    </section>
+  </main>
 
   <!-- Footer -->
   <footer>
     <p>
-      🗂️ <strong>MINE (Multiple Interface Next-gen Explorer)</strong> — 2026 All Rights Reserved.<br>
-      專案專頁：<a href="https://aiohlala.github.io/MINE-Manager/">aiohlala.github.io/MINE-Manager/</a> ｜
-      個人主站：<a href="https://aiohlala.github.io/apps/">aiohlala.github.io/apps/</a>
+      <span aria-hidden="true">🗂️</span> <strong>MINE (Multiple Interface Next-gen Explorer)</strong><br>
+      <span data-i18n="footer_site">專案專頁：</span><a href="https://aiohlala.github.io/MINE-Manager/">aiohlala.github.io/MINE-Manager/</a> ｜
+      <span data-i18n="footer_portfolio">開發者作品集：</span><a href="https://aiohlala.github.io/apps/">aiohlala.github.io/apps/</a> ｜
+      <span data-i18n="footer_email">客服信箱：</span><a href="mailto:aiohlala.info@gmail.com">aiohlala.info@gmail.com</a>
+    </p>
+    <p class="copyright-note" data-i18n="footer_copyright">
+      © 2026 MINE (Multiple Interface Next-gen Explorer). All Rights Reserved. 本軟體保留所有權利，目前僅供個人免費評估與使用，未經授權禁止二次打包、轉散布或商業販售。
     </p>
   </footer>
 
-  <!-- PIN Protection Logic -->
   <script>
+    const I18N = {
+      'zh-TW': {
+        page_title: 'MINE - Multiple Interface Next-gen Explorer | 極輕量多視窗・手勢・即時修圖與剪輯檔案總管',
+        page_desc: '純 Rust 原生打造的新世代超輕量多視窗與滑鼠手勢檔案總管（壓縮包僅 3.4～3.6 MB）。支援無限制視窗自由並排、右鍵手勢、內建修圖工作室、串流完整動圖播放與轉影片、免解壓 ZIP 瀏覽、暫存架與檔案佔用偵測，支援 Windows、macOS 與 Linux。',
+        skip_link: '跳至主要內容',
+        nav_features: '核心特色',
+        nav_compare: '優勢比較',
+        nav_gestures: '手勢一覽',
+        nav_contact: '聯絡我們',
+        nav_download: '立即下載',
+        hero_badge: '純 Rust 原生打造・僅約 6–8 MB（壓縮包 3.4–3.6 MB）',
+        hero_title: '無限制多視窗自由分割・<span class="gradient">滑鼠手勢極速操控</span><br>內建修圖、動圖與影片剪輯的一站式檔案工作台',
+        hero_desc: '<strong>v3.0.1</strong> 專為跨平台重度效率打造：結合<strong>多視窗自由排列</strong>、<strong>滑鼠手勢</strong>、<strong>大圖檢視與修圖工作室</strong>、<strong>完整串流動圖播放與轉影片</strong>、<strong>免解壓 ZIP 瀏覽</strong>、<strong>檔案暫存架</strong>與<strong>佔用程式偵測</strong>，原生支援 Windows 10/11、macOS (Apple Silicon) 與 Linux。',
+        hero_cta_dl: '前往下載中心 (v3.0.1)',
+        hero_cta_feat: '探索 v3.0.1 全功能',
+        mock_back: '⬅ 上一頁',
+        mock_fwd: '➡ 下一頁',
+        mock_up: '⬆ 上一層',
+        mock_new: '➕ 開新視窗',
+        mock_tile: '⬌ 左右並排',
+        mock_grid: '田 智慧網格',
+        mock_shelf: '🧺 暫存架',
+        mock_preview: '◨ 預覽窗',
+        mock_search: '🔍 強化搜尋 (Ctrl+F)',
+        mock_dir: '目錄',
+        mock_status: '⚡ 4 執行緒平行小檔複製・免解壓 ZIP 瀏覽就緒',
+        mock_gesture: '右鍵手勢已辨識：前往下一頁 ｜ 雙擊 ZIP 直接瀏覽・內建修圖與動圖轉 MP4',
+        feat_title: '核心特色矩陣',
+        feat_sub: '從多視窗檔案調度到影音修圖，一個超輕量原生程式全部搞定',
+        f1_title: '無限制多視窗 MDI 分割',
+        f1_desc: '自由開啟多個獨立子視窗，一鍵切換左右／上下並排、智慧網格、層疊與自由拖放；支援八方向邊框縮放與跨視窗直接拖曳搬移。',
+        f2_title: '滑鼠右鍵手勢與快速定位',
+        f2_desc: '按住右鍵劃出軌跡即完成返回、上一層、開新視窗、關閉或智慧網格；按住右鍵＋滾輪瞬跳清單首尾，並可自訂手勢動作。',
+        f3_title: '大圖檢視與修圖工作室',
+        f3_desc: '內建高速大圖瀏覽、裁切、自由旋轉／左右翻轉、塗抹抹除、克隆圖章、RGB 曲線、自動調色、明度柔膚、閃光 G7×2 濾鏡及 .lrtemplate / .xmp 預設匯入。',
+        f4_title: '完整動圖播放與影音工具',
+        f4_desc: '串流引擎完整循環播放 GIF / APNG / 動態 WebP 不再截斷，支援動圖轉 MP4 / MOV / WebM、影片 A-B 循環、無損快剪與一鍵另存影格。',
+        f5_title: 'HEIC / 相機 RAW 預覽與轉檔',
+        f5_desc: '原生硬解 HEIC/HEIF 縮圖與 JPEG 加速快取，支援 CR2 等相機 RAW 預覽，右鍵即可單選或批次轉存 JPG / PNG（可調壓縮率與縮放）。',
+        f6_title: '免解壓 ZIP 瀏覽與暫存架',
+        f6_desc: '雙擊 .zip 像資料夾一樣直接瀏覽、預覽與選擇性安全解壓（防 zip-slip）。可收合「檔案暫存架」讓你跨資料夾集中搬運與批次轉檔。',
+        f7_title: '佔用偵測・平行複製・檢視記憶',
+        f7_desc: '刪檔失敗一鍵查詢是誰鎖住檔案（支援二次確認終止）。大量小檔自動啟用 4 執行緒平行複製，並獨立記憶各資料夾檢視與排序偏好。',
+        f8_title: '極輕量跨平台・隨插即用',
+        f8_desc: '原生支援 Windows 10/11、macOS Apple Silicon 與 Linux。可攜式 JSON 設定，支援多核心搜尋、MTP 手機與 SMB 網路磁碟，閒置零負擔。',
+        cmp_title: '為什麼選擇 MINE？',
+        cmp_sub: '把多視窗檔案總管與日常修圖剪輯工作流，濃縮進一個僅數 MB 的極速原生程式',
+        cmp_col_feat: '能力指標',
+        cmp_col_os: '系統內建 (Explorer / Finder)',
+        cmp_col_mine: 'MINE v3.0.1',
+        cmp_r1_k: '多視窗排列',
+        cmp_r1_o: '單視窗分頁或雙欄',
+        cmp_r1_m: '無限制 MDI 子視窗、智慧網格、自由拖放與八方向縮放',
+        cmp_r2_k: '操作效率',
+        cmp_r2_o: '無滑鼠手勢與暫存架',
+        cmp_r2_m: '自訂右鍵手勢、右鍵滾輪跳首尾、可收合檔案暫存架、各資料夾獨立檢視記憶',
+        cmp_r3_k: '看圖與修圖',
+        cmp_r3_o: '需另開修圖軟體',
+        cmp_r3_m: '內建大圖檢視、裁切／翻轉、塗抹／克隆、RGB 曲線、閃光濾鏡與 LR 預設匯入',
+        cmp_r4_k: '動圖與影片',
+        cmp_r4_o: '僅基礎預覽',
+        cmp_r4_m: '完整串流動圖（GIF / APNG / WebP）、動圖轉 MP4/MOV/WebM、影片 A-B 循環與秒剪',
+        cmp_r5_k: '壓縮檔與系統工具',
+        cmp_r5_o: '刪檔被鎖無解、解壓麻煩',
+        cmp_r5_m: '免解壓 ZIP 虛擬瀏覽、檔案佔用程式偵測與終止、4 執行緒小檔平行複製',
+        cmp_r6_k: '跨平台與體積',
+        cmp_r6_o: '單一系統、肥大易卡頓',
+        cmp_r6_m: 'macOS 6.0 MB / Windows 7.8 MB / Linux 建置包，純 Rust 原生高速',
+        ges_title: '預設滑鼠手勢一覽',
+        ges_sub: '按住滑鼠右鍵拖曳即可觸發，亦可於設定中自由自訂',
+        g1_t: '返回上一頁',
+        g1_d: '按住右鍵往左滑',
+        g2_t: '前往下一頁',
+        g2_d: '按住右鍵往右滑',
+        g3_t: '回到上一層',
+        g3_d: '按住右鍵往上滑',
+        g4_t: '開啟新並排視窗',
+        g4_d: '按住右鍵往下滑',
+        g5_t: '關閉目前視窗',
+        g5_d: '按住右鍵先下後右',
+        g6_t: '恢復已關閉視窗',
+        g6_d: '按住右鍵先下後左',
+        g7_t: '智慧網格並排',
+        g7_d: '按住右鍵先上後左',
+        g8_t: '捲動至開頭／結尾',
+        g8_d: '按住右鍵同時滾動滾輪',
+        dl_unlocked: '✅ 已通過身分驗證，所有下載連結已就緒！',
+        dl_relock: '重新鎖定 🔒',
+        dl_gate_title: 'MINE 下載中心安全驗證',
+        dl_gate_hint: '請輸入 4 位數存取 PIN 碼以解鎖下載',
+        dl_gate_btn: '解鎖並顯示下載 🔓',
+        dl_gate_err: '❌ PIN 碼錯誤，請重新輸入！',
+        dl_win_sub: 'v3.0.1 綠色免安裝 ＋ 安裝腳本',
+        dl_win_meta: '• 格式: ZIP 整合包 (3.6 MB)<br>• 檔案: <code>MINE_v3.0.1_Windows_x64.zip</code><br>• 內含: <code>MINE_v3.0.1/mine.exe</code> + 安裝/解除安裝腳本<br>• 特色: 隨插即用，零系統依賴',
+        dl_win_btn: '下載 Windows 版 (v3.0.1)',
+        dl_mac_sub: 'v3.0.1 M1 / M2 / M3 / M4 原生版',
+        dl_mac_meta: '• 格式: ZIP 封裝 (3.4 MB)<br>• 檔案: <code>MINE_v3.0.1_macOS_ARM64.zip</code><br>• 內含: <code>MINE.app</code> 原生應用程式<br>• 特色: 極致能效，瞬間啟動',
+        dl_mac_btn: '下載 macOS 版 (v3.0.1)',
+        dl_lin_sub: 'v3.0.1 跨發行版建置包',
+        dl_lin_meta: '• 格式: TAR.GZ 建置包 (786 KB)<br>• 檔案: <code>MINE_v3.0.1_Linux_Source.tar.gz</code><br>• 支援: Ubuntu, Fedora, Arch 等<br>• 建置指令: <code>cargo build --release</code>',
+        dl_lin_btn: '下載 Linux 版 (v3.0.1)',
+        contact_title: '客服與意見回饋',
+        contact_desc: '若在使用過程中遇到問題、功能建議、商務合作或授權洽詢，歡迎來信聯絡我們：',
+        footer_site: '專案專頁：',
+        footer_portfolio: '開發者作品集：',
+        footer_email: '客服信箱：',
+        footer_copyright: '© 2026 MINE (Multiple Interface Next-gen Explorer). All Rights Reserved. 本軟體保留所有權利，目前僅供個人免費評估與使用，未經授權禁止二次打包、轉散布或商業販售。'
+      },
+      'en': {
+        page_title: 'MINE - Multiple Interface Next-gen Explorer | Lightweight Multi-Pane File Manager',
+        page_desc: 'A blazing-fast native Rust file manager (6–8 MB binary) with unlimited MDI split panes, mouse gestures, built-in Photo Studio & Lightbox, full-length animated media & video tools, zero-extract ZIP browsing, File Shelf, and File Lock Detector for Windows, macOS, and Linux.',
+        skip_link: 'Skip to main content',
+        nav_features: 'Features',
+        nav_compare: 'Compare',
+        nav_gestures: 'Gestures',
+        nav_contact: 'Contact',
+        nav_download: 'Download',
+        hero_badge: 'Pure Native Rust · Only 6–8 MB Binary (3.4–3.6 MB Zip)',
+        hero_title: 'Unlimited Multi-Pane Workspace · <span class="gradient">Mouse Gesture Control</span><br>With Built-in Photo Editing, Animated Media & Video Tools',
+        hero_desc: '<strong>v3.0.1</strong> combines <strong>unlimited MDI tiling panes</strong>, <strong>custom mouse gestures</strong>, <strong>Lightbox & Photo Studio</strong>, <strong>full-length streaming GIF/APNG/WebP & video export</strong>, <strong>zero-extract ZIP browsing</strong>, <strong>File Shelf</strong>, and <strong>File Lock Detector</strong> across Windows 10/11, macOS (Apple Silicon), and Linux.',
+        hero_cta_dl: 'Go to Downloads (v3.0.1)',
+        hero_cta_feat: 'Explore v3.0.1 Features',
+        mock_back: '⬅ Back',
+        mock_fwd: '➡ Forward',
+        mock_up: '⬆ Up',
+        mock_new: '➕ New Pane',
+        mock_tile: '⬌ Tile H',
+        mock_grid: '⊞ Smart Grid',
+        mock_shelf: '🧺 Shelf',
+        mock_preview: '◨ Preview',
+        mock_search: '🔍 Deep Search (Ctrl+F)',
+        mock_dir: 'Folder',
+        mock_status: '⚡ 4-thread parallel copy · Zero-extract ZIP ready',
+        mock_gesture: 'Right-click gesture: Forward ｜ Double-click ZIP to browse · Photo Studio & Video Trim',
+        feat_title: 'Core Features',
+        feat_sub: 'Multi-pane file orchestration meets everyday photo & video workflows in a few megabytes',
+        f1_title: 'Unlimited MDI Split Panes',
+        f1_desc: 'Open as many independent folder panes as you need. Switch between horizontal/vertical tiling, Smart Grid, cascade, or free drag with 8-way resizing and cross-pane drag-and-drop.',
+        f2_title: 'Mouse Gestures & Quick Jump',
+        f2_desc: 'Hold right-click and draw to go back, up, open/close panes, or tile grids. Right-click + scroll wheel jumps straight to the top or bottom of any list.',
+        f3_title: 'Lightbox & Photo Studio',
+        f3_desc: 'Fast full-size viewer plus crop, rotate/flip, erase/clone retouch, RGB curves, Auto Color, luminance skin smoothing, flash G7×2 presets, and .lrtemplate / .xmp import.',
+        f4_title: 'Full Animated Media & Video Tools',
+        f4_desc: 'Bounded streaming playback for full-length GIF, APNG, and animated WebP with zero truncation. Convert animations to MP4/MOV/WebM, use A-B video loop, lossless trim, and frame capture.',
+        f5_title: 'HEIC / Camera RAW Support',
+        f5_desc: 'Hardware-accelerated HEIC/HEIF & JPEG thumbnails and CR2 RAW preview. Right-click to convert single or batch photos to JPG or PNG with custom quality and resize.',
+        f6_title: 'Zero-Extract ZIP & File Shelf',
+        f6_desc: 'Double-click any .zip to browse, preview, and selectively extract safely (zip-slip guarded). Collect files across folders with the collapsible File Shelf.',
+        f7_title: 'File Locks · Fast Copy · View Memory',
+        f7_desc: 'Detect which process locks a file when delete fails (with confirmed terminate). Automatic 4-thread parallel copy for small files and per-folder view/sort memory.',
+        f8_title: 'Tiny, Cross-Platform & Portable',
+        f8_desc: 'Native on Windows 10/11, macOS Apple Silicon, and Linux. Portable JSON config, multi-core search, MTP phone & SMB drive support, with zero idle overhead.',
+        cmp_title: 'Why MINE?',
+        cmp_sub: 'Replace bloated explorers and extra utility apps with one fast native workspace',
+        cmp_col_feat: 'Capability',
+        cmp_col_os: 'Built-in (Explorer / Finder)',
+        cmp_col_mine: 'MINE v3.0.1',
+        cmp_r1_k: 'Multi-Pane Layout',
+        cmp_r1_o: 'Tabs or single/dual pane only',
+        cmp_r1_m: 'Unlimited MDI panes, Smart Grid, free layout & 8-way resize',
+        cmp_r2_k: 'Workflow Speed',
+        cmp_r2_o: 'No gestures or file shelf',
+        cmp_r2_m: 'Custom right-click gestures, wheel jump, File Shelf & per-folder view memory',
+        cmp_r3_k: 'Image & Editing',
+        cmp_r3_o: 'Requires external apps',
+        cmp_r3_m: 'Lightbox, crop/flip, erase/clone, RGB curves, flash presets & LR preset import',
+        cmp_r4_k: 'Animations & Video',
+        cmp_r4_o: 'Basic preview only',
+        cmp_r4_m: 'Streaming full GIF/APNG/WebP, animation-to-MP4/MOV/WebM, A-B loop & quick trim',
+        cmp_r5_k: 'Archives & Utilities',
+        cmp_r5_o: 'Opaque file locks & manual unzip',
+        cmp_r5_m: 'Zero-extract ZIP VFS, File Lock Detector & 4-thread small-file copy',
+        cmp_r6_k: 'Footprint & OS',
+        cmp_r6_o: 'Single OS, heavy RAM usage',
+        cmp_r6_m: 'macOS 6.0 MB / Windows 7.8 MB / Linux package, pure Rust native speed',
+        ges_title: 'Default Mouse Gestures',
+        ges_sub: 'Hold right-click and drag to trigger; fully customizable in Settings',
+        g1_t: 'Go Back',
+        g1_d: 'Right-click drag left',
+        g2_t: 'Go Forward',
+        g2_d: 'Right-click drag right',
+        g3_t: 'Parent Folder',
+        g3_d: 'Right-click drag up',
+        g4_t: 'New Split Pane',
+        g4_d: 'Right-click drag down',
+        g5_t: 'Close Active Pane',
+        g5_d: 'Right-click down then right',
+        g6_t: 'Reopen Closed Pane',
+        g6_d: 'Right-click down then left',
+        g7_t: 'Smart Grid Tile',
+        g7_d: 'Right-click up then left',
+        g8_t: 'Jump Top / Bottom',
+        g8_d: 'Hold right-click + scroll wheel',
+        dl_unlocked: '✅ Verified! All download links are ready.',
+        dl_relock: 'Lock Again 🔒',
+        dl_gate_title: 'MINE Download Gate',
+        dl_gate_hint: 'Enter the 4-digit access PIN to unlock downloads',
+        dl_gate_btn: 'Unlock Downloads 🔓',
+        dl_gate_err: '❌ Incorrect PIN. Please try again.',
+        dl_win_sub: 'v3.0.1 Portable + Installer Scripts',
+        dl_win_meta: '• Format: ZIP Bundle (3.6 MB)<br>• File: <code>MINE_v3.0.1_Windows_x64.zip</code><br>• Includes: <code>MINE_v3.0.1/mine.exe</code> + install/uninstall scripts<br>• Plug & play, zero runtime dependencies',
+        dl_win_btn: 'Download Windows (v3.0.1)',
+        dl_mac_sub: 'v3.0.1 M1 / M2 / M3 / M4 Native',
+        dl_mac_meta: '• Format: ZIP Archive (3.4 MB)<br>• File: <code>MINE_v3.0.1_macOS_ARM64.zip</code><br>• Includes: <code>MINE.app</code> native bundle<br>• Ultra-efficient, instant launch',
+        dl_mac_btn: 'Download macOS (v3.0.1)',
+        dl_lin_sub: 'v3.0.1 Cross-Distro Package',
+        dl_lin_meta: '• Format: TAR.GZ Package (786 KB)<br>• File: <code>MINE_v3.0.1_Linux_Source.tar.gz</code><br>• Supports: Ubuntu, Fedora, Arch, etc.<br>• Build: <code>cargo build --release</code>',
+        dl_lin_btn: 'Download Linux (v3.0.1)',
+        contact_title: 'Support & Feedback',
+        contact_desc: 'Questions, bug reports, feature requests, or licensing inquiries? Reach out to our dedicated app support email:',
+        footer_site: 'Project Page: ',
+        footer_portfolio: 'Portfolio: ',
+        footer_email: 'Support: ',
+        footer_copyright: '© 2026 MINE (Multiple Interface Next-gen Explorer). All Rights Reserved. Provided for personal evaluation and use; unauthorized repackaging, redistribution, or commercial resale is prohibited.'
+      },
+      'ja': {
+        page_title: 'MINE - Multiple Interface Next-gen Explorer | 超軽量マルチペイン・ジェスチャー対応ファイルマネージャー',
+        page_desc: '純 Rust ネイティブで開発された超軽量ファイルマネージャー（本体 6〜8 MB）。無制限マルチペイン分割、マウスジェスチャー、内蔵フォトレタッチ、GIF/APNG/WebP 完全再生＆動画変換、ZIP 仮想閲覧、ファイルシェルフ、ロック検出に対応。Windows / macOS / Linux 対応。',
+        skip_link: 'メインコンテンツへ移動',
+        nav_features: '主な機能',
+        nav_compare: '比較',
+        nav_gestures: 'ジェスチャー',
+        nav_contact: 'お問い合わせ',
+        nav_download: 'ダウンロード',
+        hero_badge: '純 Rust ネイティブ・本体 6〜8 MB（圧縮 3.4〜3.6 MB）',
+        hero_title: '無制限マルチペイン分割・<span class="gradient">マウスジェスチャー操作</span><br>画像編集・アニメ再生・動画カットを一体化した作業環境',
+        hero_desc: '<strong>v3.0.1</strong> はクロスプラットフォームで究極の効率を実現。<strong>自由なマルチウィンドウ配置</strong>、<strong>右クリックジェスチャー</strong>、<strong>内蔵フォトスタジオ</strong>、<strong>GIF/APNG/WebP の完全ストリーミング再生＆動画変換</strong>、<strong>解凍不要の ZIP 閲覧</strong>、<strong>ファイルシェルフ</strong>、<strong>ロック検出</strong>を Windows・macOS (Apple Silicon)・Linux で提供します。',
+        hero_cta_dl: 'ダウンロードへ (v3.0.1)',
+        hero_cta_feat: 'v3.0.1 の機能を見る',
+        mock_back: '⬅ 戻る',
+        mock_fwd: '➡ 進む',
+        mock_up: '⬆ 上へ',
+        mock_new: '➕ 新規ペイン',
+        mock_tile: '⬌ 左右並排',
+        mock_grid: '⊞ 自動グリッド',
+        mock_shelf: '🧺 シェルフ',
+        mock_preview: '◨ プレビュー',
+        mock_search: '🔍 高速検索 (Ctrl+F)',
+        mock_dir: 'フォルダ',
+        mock_status: '⚡ 4スレッド並列コピー・ZIP仮想閲覧対応',
+        mock_gesture: '右クリックジェスチャー：進む ｜ ZIPをダブルクリックで閲覧・動画変換対応',
+        feat_title: 'コア機能一覧',
+        feat_sub: 'マルチペイン管理から日常の画像・動画編集まで、わずか数 MB のネイティブアプリに凝縮',
+        f1_title: '無制限 MDI マルチペイン分割',
+        f1_desc: '独立した子ウィンドウを自由に開閉。左右／上下分割、自動グリッド、重ね表示、自由配置、8方向リサイズ、ペイン間ドラッグ移動に対応。',
+        f2_title: 'マウスジェスチャー＆高速移動',
+        f2_desc: '右クリックドラッグで戻る・上へ・ペイン開閉・グリッド整列を瞬時に実行。右クリック＋ホイールで一覧の先頭／末尾へ一発ジャンプ。',
+        f3_title: 'ライトボックス＆フォトスタジオ',
+        f3_desc: '高速大画面表示に加え、トリミング、回転／反転、消去／クローン修復、RGBトーンカーブ、自動色補正、美肌輝度、フラッシュG7×2、.lrtemplate / .xmp 読込に対応。',
+        f4_title: 'アニメ完全再生＆動画ツール',
+        f4_desc: 'ストリーミングエンジンにより長い GIF / APNG / 動的 WebP も途切れず完全再生。動画（MP4/MOV/WebM）変換、A-Bループ、高速カット、フレーム保存に対応。',
+        f5_title: 'HEIC / RAW プレビュー＆一括変換',
+        f5_desc: 'OSネイティブ高速デコードで HEIC/HEIF や CR2 RAW を快適表示。右クリックから品質・サイズを指定して JPG / PNG へ単体・一括変換可能。',
+        f6_title: '解凍不要 ZIP 閲覧＆シェルフ',
+        f6_desc: '.zip をダブルクリックでフォルダのように閲覧・プレビュー・安全に選択解凍（zip-slip対策済）。折りたたみ式シェルフでフォルダ横断コピーも簡単。',
+        f7_title: 'ロック検出・並列コピー・表示記憶',
+        f7_desc: '削除できないファイルを掴んでいるプロセスを特定（確認付き終了可）。小ファイルの4スレッド並列コピーと、フォルダごとの表示・並び替え記憶を搭載。',
+        f8_title: '超軽量クロスプラットフォーム',
+        f8_desc: 'Windows 10/11、macOS Apple Silicon、Linux ネイティブ対応。ポータブル JSON 設定、マルチコア検索、MTPスマホ／SMB共有に対応しアイドル負荷ゼロ。',
+        cmp_title: 'MINE が選ばれる理由',
+        cmp_sub: '標準ファイラーの不満を解消し、編集ツールまで一つの軽量アプリに統合',
+        cmp_col_feat: '機能項目',
+        cmp_col_os: '標準 (Explorer / Finder)',
+        cmp_col_mine: 'MINE v3.0.1',
+        cmp_r1_k: 'ペイン分割',
+        cmp_r1_o: 'タブまたは最大2画面',
+        cmp_r1_m: '無制限MDI分割・自動グリッド・自由配置・8方向リサイズ',
+        cmp_r2_k: '操作効率',
+        cmp_r2_o: 'ジェスチャー・シェルフなし',
+        cmp_r2_m: 'カスタムジェスチャー・ホイール端移動・シェルフ・フォルダ別表示記憶',
+        cmp_r3_k: '画像表示・編集',
+        cmp_r3_o: '別ソフトの起動が必要',
+        cmp_r3_m: '内蔵ビューア・切抜/反転・修復/クローン・カーブ・LRプリセット読込',
+        cmp_r4_k: 'アニメ・動画',
+        cmp_r4_o: '基本プレビューのみ',
+        cmp_r4_m: 'GIF/APNG/WebP完全再生・MP4/MOV/WebM変換・A-Bループ・高速カット',
+        cmp_r5_k: '圧縮・ツール',
+        cmp_r5_o: 'ロック原因不明・都度解凍',
+        cmp_r5_m: 'ZIP仮想閲覧・ロック検出＆終了・4スレッド並列コピー',
+        cmp_r6_k: '対応OS・サイズ',
+        cmp_r6_o: '単一OS・メモリ消費が大きい',
+        cmp_r6_m: 'macOS 6.0 MB / Windows 7.8 MB / Linux、純Rustネイティブ高速動作',
+        ges_title: '標準マウスジェスチャー',
+        ges_sub: '右クリックを押しながらドラッグするだけで実行（設定から変更可）',
+        g1_t: '前のページへ戻る',
+        g1_d: '右ドラッグ：左',
+        g2_t: '次のページへ進む',
+        g2_d: '右ドラッグ：右',
+        g3_t: '上のフォルダへ',
+        g3_d: '右ドラッグ：上',
+        g4_t: '新規ペインを開く',
+        g4_d: '右ドラッグ：下',
+        g5_t: '現在のペインを閉じる',
+        g5_d: '右ドラッグ：下 → 右',
+        g6_t: '閉じたペインを復元',
+        g6_d: '右ドラッグ：下 → 左',
+        g7_t: '自動グリッド整列',
+        g7_d: '右ドラッグ：上 → 左',
+        g8_t: '先頭／末尾へ移動',
+        g8_d: '右クリック＋ホイール',
+        dl_unlocked: '✅ 認証完了！すべてのダウンロードが利用可能です。',
+        dl_relock: '再ロック 🔒',
+        dl_gate_title: 'MINE ダウンロード認証',
+        dl_gate_hint: 'ダウンロードを表示するには4桁のPINコードを入力してください',
+        dl_gate_btn: 'ロック解除してダウンロード 🔓',
+        dl_gate_err: '❌ PINコードが正しくありません。',
+        dl_win_sub: 'v3.0.1 ポータブル＋インストール補助',
+        dl_win_meta: '• 形式: ZIP パッケージ (3.6 MB)<br>• ファイル: <code>MINE_v3.0.1_Windows_x64.zip</code><br>• 内容: <code>MINE_v3.0.1/mine.exe</code> ＋ 導入/削除スクリプト<br>• 外部ランタイム不要の軽量構成',
+        dl_win_btn: 'Windows 版をダウンロード (v3.0.1)',
+        dl_mac_sub: 'v3.0.1 M1 / M2 / M3 / M4 ネイティブ',
+        dl_mac_meta: '• 形式: ZIP アーカイブ (3.4 MB)<br>• ファイル: <code>MINE_v3.0.1_macOS_ARM64.zip</code><br>• 内容: <code>MINE.app</code> ネイティブアプリ<br>• 省電力・高速起動',
+        dl_mac_btn: 'macOS 版をダウンロード (v3.0.1)',
+        dl_lin_sub: 'v3.0.1 ビルドパッケージ',
+        dl_lin_meta: '• 形式: TAR.GZ パッケージ (786 KB)<br>• ファイル: <code>MINE_v3.0.1_Linux_Source.tar.gz</code><br>• 対応: Ubuntu, Fedora, Arch など<br>• ビルド: <code>cargo build --release</code>',
+        dl_lin_btn: 'Linux 版をダウンロード (v3.0.1)',
+        contact_title: 'サポート・お問い合わせ',
+        contact_desc: '不具合報告、機能のご要望、ビジネス・ライセンスに関するご相談は下記メールまでご連絡ください：',
+        footer_site: '製品ページ：',
+        footer_portfolio: 'ポートフォリオ：',
+        footer_email: 'サポート：',
+        footer_copyright: '© 2026 MINE (Multiple Interface Next-gen Explorer). All Rights Reserved. 現在は個人での評価・利用のみ無料提供しています。無断での再パッケージ・再配布・商用転売は禁止されています。'
+      }
+    };
+
+    function applyLanguage(lang, save) {
+      const dict = I18N[lang] || I18N['en'];
+      const activeLang = I18N[lang] ? lang : 'en';
+      document.documentElement.lang = activeLang;
+      document.title = dict.page_title;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', dict.page_desc);
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-lang') === activeLang;
+        btn.classList.toggle('active', isCurrent);
+        btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+      });
+
+      if (save) {
+        try {
+          localStorage.setItem('mine_site_lang', activeLang);
+        } catch (_) {}
+      }
+    }
+
+    function detectInitialLanguage() {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = params.get('lang');
+      if (qLang === 'zh' || qLang === 'zh-TW' || qLang === 'zh-tw') return 'zh-TW';
+      if (qLang === 'en' || qLang === 'ja') return qLang;
+
+      try {
+        const saved = localStorage.getItem('mine_site_lang');
+        if (saved && I18N[saved]) return saved;
+      } catch (_) {}
+
+      const navLang = (navigator.language || '').toLowerCase();
+      if (navLang.startsWith('ja')) return 'ja';
+      if (navLang.startsWith('zh')) return 'zh-TW';
+      return 'en';
+    }
+
     const CORRECT_PIN = "8888";
     const pinDigits = document.querySelectorAll('.pin-digit');
     const pinGroup = document.getElementById('pinGroup');
@@ -1268,9 +1803,8 @@
     const downloadCardsView = document.getElementById('downloadCardsView');
     const unlockedBanner = document.getElementById('unlockedBanner');
 
-    // Handle single digit inputs and auto-advance
     pinDigits.forEach((digit, index) => {
-      digit.addEventListener('input', (e) => {
+      digit.addEventListener('input', () => {
         if (digit.value.length === 1 && index < pinDigits.length - 1) {
           pinDigits[index + 1].focus();
         }
@@ -1327,8 +1861,8 @@
       pinDigits[0].focus();
     }
 
-    // Check if already unlocked in session
     window.addEventListener('DOMContentLoaded', () => {
+      applyLanguage(detectInitialLanguage(), false);
       if (sessionStorage.getItem('mine_pin_unlocked') === 'true') {
         showUnlockedView();
       }
