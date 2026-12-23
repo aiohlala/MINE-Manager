@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MINE - Multiple Interface Next-gen Explorer | 極輕量多視窗・手勢・即時修圖與剪輯檔案總管</title>
   <meta name="description"
-    content="純 Rust 原生打造的新世代超輕量多視窗與滑鼠手勢檔案總管（壓縮包僅 3.4～3.6 MB）。支援無限制視窗自由並排、右鍵手勢、內建大圖檢視與修圖工作室、串流完整動圖播放與動圖轉影片、HEIC/RAW 轉檔、免解壓 ZIP 瀏覽、暫存架與檔案佔用偵測，支援 Windows 10/11、macOS 與 Linux。">
+    content="純 Rust 原生打造的新世代超輕量多視窗與滑鼠手勢檔案總管。支援極速搜尋、防崩潰預覽、無限制視窗並排、多款質感介面配色主題、右鍵手勢、內建修圖工作室、影片剪輯、文字編輯、HEIC/RAW 轉檔與免解壓 ZIP 瀏覽，支援 Windows 10/11、macOS 與 Linux。">
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='6' width='88' height='88' rx='22' fill='%23EBF5FF' stroke='%235EA0E6' stroke-width='4'/%3E%3Crect x='26' y='16' width='56' height='46' rx='10' fill='%23FFF5F8' stroke='%2334435E' stroke-width='3.5'/%3E%3Crect x='26' y='16' width='56' height='12' rx='6' fill='%23FFBDD2' stroke='%2334435E' stroke-width='3'/%3E%3Ccircle cx='35' cy='22' r='2.3' fill='%23FFF'/%3E%3Ccircle cx='43' cy='22' r='2.3' fill='%23FFF'/%3E%3Cpath d='M20 44 L23 26 L39 38 Z' fill='%23FFD75A' stroke='%2334435E' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M23 41 L25 30 L35 38 Z' fill='%23FFA5BE'/%3E%3Cpath d='M57 38 L73 26 L76 44 Z' fill='%23FFD75A' stroke='%2334435E' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M61 38 L71 30 L73 41 Z' fill='%23FFA5BE'/%3E%3Crect x='16' y='36' width='64' height='48' rx='12' fill='%23FFE887' stroke='%2334435E' stroke-width='3.8'/%3E%3Ccircle cx='35' cy='58' r='3.6' fill='%2334435E'/%3E%3Ccircle cx='34' cy='56.8' r='1.3' fill='%23FFF'/%3E%3Ccircle cx='61' cy='58' r='3.6' fill='%2334435E'/%3E%3Ccircle cx='60' cy='56.8' r='1.3' fill='%23FFF'/%3E%3Cellipse cx='26' cy='63' rx='4.8' ry='2.8' fill='%23FF91AF'/%3E%3Cellipse cx='70' cy='63' rx='4.8' ry='2.8' fill='%23FF91AF'/%3E%3Cpath d='M42 62 Q45 66 48 62 Q51 66 54 62' fill='none' stroke='%2334435E' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M79 67 L81.5 73.5 L88 76 L81.5 78.5 L79 85 L76.5 78.5 L70 76 L76.5 73.5 Z' fill='%2328C8F0' stroke='%23FFF' stroke-width='1.5'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -673,6 +673,60 @@
       color: var(--text-muted);
     }
 
+    .store-hero-box {
+      max-width: 920px;
+      margin: 0 auto 2rem;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      padding: 2.75rem 2.25rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .ms-store-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      background: #0b0f19;
+      color: #ffffff;
+      border: 1px solid #475569;
+      border-radius: 12px;
+      padding: 0.8rem 1.55rem;
+      text-decoration: none;
+      text-align: left;
+      margin-top: 1.4rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .ms-store-badge:hover {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.28);
+    }
+
+    .ms-store-badge-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+
+    .ms-store-badge-main {
+      display: block;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .store-note {
+      margin-top: 0.85rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
     /* Download Gate Section with PIN */
     .download-section {
       background: linear-gradient(180deg, var(--bg-dark), #030712);
@@ -1081,23 +1135,23 @@
     <section class="hero">
       <div class="hero-tag">
         <span aria-hidden="true">🚀</span>
-        <span data-i18n="hero_badge">純 Rust 原生打造・僅約 6–8 MB（壓縮包 3.4–3.6 MB）</span>
+        <span data-i18n="hero_badge">純 Rust 原生打造・極致輕量零負擔</span>
       </div>
       <h1 data-i18n-html="hero_title">
         告別檔案總管長期痛點・<span class="gradient">極速搜尋 × 無限多視窗</span><br>
         穩如泰山・內建修圖、影片剪輯與文件編輯的輕量檔案工作台
       </h1>
       <p data-i18n-html="hero_desc">
-        <strong>v4.0.6</strong> 回歸初衷，專為解決 Windows 檔案總管與 macOS Finder 搜尋慢又雜、當機拖垮系統的痛點打造：結合<strong>極速多核心搜尋</strong>、<strong>沙盒防崩潰預覽</strong>、<strong>無限制多視窗並排</strong>、<strong>滑鼠右鍵手勢</strong>，以及<strong>即時修圖／裁剪影片／編輯文件檔</strong>與 <strong>.lrtemplate / .xml / .xmp 專業預設集匯入</strong>，原生支援 Windows 10/11、macOS (Apple Silicon) 與 Linux。
+        專為解決 Windows 檔案總管與 macOS Finder 搜尋慢又雜、當機拖垮系統的痛點打造：結合<strong>極速多核心搜尋</strong>、<strong>沙盒防崩潰預覽</strong>、<strong>無限制多視窗並排</strong>、<strong>滑鼠右鍵手勢</strong>、<strong>多種質感介面配色主題自由切換</strong>，以及<strong>即時修圖／裁剪影片／編輯文件檔</strong>與 <strong>.lrtemplate / .xml / .xmp 專業預設集匯入</strong>，原生支援 Windows 10/11、macOS (Apple Silicon) 與 Linux。
       </p>
       <div class="hero-cta">
         <a href="#download" class="btn-primary">
           <span aria-hidden="true">⚡</span>
-          <span data-i18n="hero_cta_dl">前往下載中心 (v4.0.6)</span>
+          <span data-i18n="hero_cta_dl">前往下載中心</span>
         </a>
         <a href="#features" class="btn-secondary">
           <span aria-hidden="true">✨</span>
-          <span data-i18n="hero_cta_feat">探索 v4.0.6 全功能</span>
+          <span data-i18n="hero_cta_feat">探索完整功能</span>
         </a>
       </div>
 
@@ -1109,7 +1163,7 @@
             <div class="dot dot-yellow"></div>
             <div class="dot dot-green"></div>
           </div>
-          <div class="window-title">MINE v4.0.6 — Multiple Interface Next-gen Explorer</div>
+          <div class="window-title">MINE — Multiple Interface Next-gen Explorer</div>
           <div style="font-size: 0.78rem; color: #94a3b8; font-family: 'JetBrains Mono', monospace;">Zero Idle Cost</div>
         </div>
         <div class="mockup-toolbar">
@@ -1307,7 +1361,7 @@
             <tr>
               <th scope="col" data-i18n="cmp_col_feat">能力指標</th>
               <th scope="col" data-i18n="cmp_col_os">系統內建 (Explorer / Finder)</th>
-              <th scope="col" class="col-mine" data-i18n="cmp_col_mine">MINE v4.0.6</th>
+              <th scope="col" class="col-mine" data-i18n="cmp_col_mine">MINE</th>
             </tr>
           </thead>
           <tbody>
@@ -1418,8 +1472,30 @@
       </div>
     </section>
 
-    <!-- Download Section with PIN Gate -->
+    <!-- Download Section: Official Store + Separate PIN Gate -->
     <section id="download" class="download-section">
+      <!-- Primary Store Download Box -->
+      <div class="store-hero-box">
+        <h2 style="font-size: 1.75rem; margin-bottom: 0.45rem;" data-i18n="store_dl_title">下載 MINE 官方版本</h2>
+        <p style="color: var(--text-muted); max-width: 620px; margin: 0 auto;" data-i18n="store_dl_desc">
+          透過 Microsoft Store 取得 Windows 10 / 11 官方版本，內含免費試用、自動更新與微軟安全簽章驗證。
+        </p>
+        <a href="https://apps.microsoft.com/" target="_blank" rel="noopener noreferrer" class="ms-store-badge" aria-label="Download from Microsoft Store">
+          <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="9.2" height="9.2" fill="#F25022"/>
+            <rect x="12.8" y="2" width="9.2" height="9.2" fill="#7FBA00"/>
+            <rect x="2" y="12.8" width="9.2" height="9.2" fill="#00A4EF"/>
+            <rect x="12.8" y="12.8" width="9.2" height="9.2" fill="#FFB900"/>
+          </svg>
+          <span>
+            <span class="ms-store-badge-sub" data-i18n="store_badge_sub">Get it from</span>
+            <span class="ms-store-badge-main">Microsoft Store</span>
+          </span>
+        </a>
+        <p class="store-note" data-i18n="store_dl_note">※ 商店上架準備中，正式上架後將更新為 MINE 專屬商店連結。</p>
+      </div>
+
+      <!-- Separate Friend / Evaluation PIN Download Box -->
       <div class="download-box">
         <div id="unlockedBanner" class="unlocked-banner">
           <span data-i18n="dl_unlocked">✅ 已通過身分驗證，所有下載連結已就緒！</span>
@@ -1428,8 +1504,8 @@
 
         <div id="pinLockView" class="pin-lock-container">
           <div class="lock-icon" aria-hidden="true">🔐</div>
-          <h2 style="font-size: 1.7rem; margin-bottom: 0.45rem;" data-i18n="dl_gate_title">MINE 下載中心安全驗證</h2>
-          <p class="pin-hint" data-i18n="dl_gate_hint">請輸入 4 位數存取 PIN 碼以解鎖下載</p>
+          <h2 style="font-size: 1.55rem; margin-bottom: 0.45rem;" data-i18n="dl_gate_title">友情評估下載區（PIN 碼解鎖）</h2>
+          <p class="pin-hint" data-i18n="dl_gate_hint">請輸入 4 位數存取 PIN 碼以解鎖可攜版下載</p>
 
           <div class="pin-input-group" id="pinGroup">
             <input type="password" inputmode="numeric" maxlength="1" class="pin-digit" aria-label="PIN digit 1">
@@ -1455,19 +1531,19 @@
                 </div>
                 <div>
                   <h3>Windows 10 / 11 (x64)</h3>
-                  <span style="font-size: 0.76rem; color:#38bdf8;" data-i18n="dl_win_sub">v4.0.6 綠色免安裝 ＋ 安裝腳本</span>
+                  <span style="font-size: 0.76rem; color:#38bdf8;" data-i18n="dl_win_sub">綠色免安裝 ＋ 安裝腳本</span>
                 </div>
               </div>
               <div class="download-meta" data-i18n-html="dl_win_meta">
-                • 格式: ZIP 整合包 (3.6 MB)<br>
+                • 格式: ZIP 整合包<br>
                 • 檔案: <code>MINE_v4.0.6_Windows_x64.zip</code><br>
-                • 內含: <code>MINE_v4.0.6/mine.exe</code> + 安裝/解除安裝腳本<br>
+                • 內含: <code>mine.exe</code> + 安裝/解除安裝腳本<br>
                 • 特色: 隨插即用，零系統依賴
               </div>
             </div>
             <a href="downloads/MINE_v4.0.6_Windows_x64.zip?v=4.0.6" class="btn-download-file">
               <span aria-hidden="true">📥</span>
-              <span data-i18n="dl_win_btn">下載 Windows 版 (v4.0.6)</span>
+              <span data-i18n="dl_win_btn">下載 Windows 可攜版</span>
             </a>
           </div>
 
@@ -1477,11 +1553,11 @@
                 <div class="platform-icon" aria-hidden="true">🍎</div>
                 <div>
                   <h3>macOS (Apple Silicon)</h3>
-                  <span style="font-size: 0.76rem; color:#38bdf8;" data-i18n="dl_mac_sub">v4.0.6 M1 / M2 / M3 / M4 原生版</span>
+                  <span style="font-size: 0.76rem; color:#38bdf8;" data-i18n="dl_mac_sub">M1 / M2 / M3 / M4 原生版</span>
                 </div>
               </div>
               <div class="download-meta" data-i18n-html="dl_mac_meta">
-                • 格式: ZIP 封裝 (3.4 MB)<br>
+                • 格式: ZIP 封裝<br>
                 • 檔案: <code>MINE_v4.0.6_macOS_ARM64.zip</code><br>
                 • 內含: <code>MINE.app</code> 原生應用程式<br>
                 • 特色: 極致能效，瞬間啟動
@@ -1489,7 +1565,7 @@
             </div>
             <a href="downloads/MINE_v4.0.6_macOS_ARM64.zip?v=4.0.6" class="btn-download-file">
               <span aria-hidden="true">📥</span>
-              <span data-i18n="dl_mac_btn">下載 macOS 版 (v4.0.6)</span>
+              <span data-i18n="dl_mac_btn">下載 macOS 原生版</span>
             </a>
           </div>
 
@@ -1553,18 +1629,18 @@
     const I18N = {
       'zh-TW': {
         page_title: 'MINE - Multiple Interface Next-gen Explorer | 極輕量多視窗・手勢・即時修圖與剪輯檔案總管',
-        page_desc: '純 Rust 原生打造的新世代超輕量多視窗與滑鼠手勢檔案總管（壓縮包僅 3.4～3.6 MB）。支援無限制視窗自由並排、右鍵手勢、內建修圖工作室、串流完整動圖播放與轉影片、免解壓 ZIP 瀏覽、暫存架、佔用偵測與安全純文字即時編輯，支援 Windows、macOS 與 Linux。',
+        page_desc: '純 Rust 原生打造的新世代超輕量多視窗與滑鼠手勢檔案總管。支援極速搜尋、防崩潰預覽、無限制視窗並排、多款質感介面配色主題、右鍵手勢、內建修圖工作室、影片剪輯、文字編輯、HEIC/RAW 轉檔與免解壓 ZIP 瀏覽，支援 Windows、macOS 與 Linux。',
         skip_link: '跳至主要內容',
         nav_features: '核心特色',
         nav_compare: '優勢比較',
         nav_gestures: '手勢一覽',
         nav_contact: '聯絡我們',
         nav_download: '立即下載',
-        hero_badge: '純 Rust 原生打造・僅約 6–8 MB（壓縮包 3.4–3.6 MB）',
+        hero_badge: '純 Rust 原生打造・極致輕量零負擔',
         hero_title: '告別檔案總管長期痛點・<span class="gradient">極速搜尋 × 無限多視窗</span><br>穩如泰山・內建修圖、影片剪輯與文件編輯的輕量檔案工作台',
-        hero_desc: '<strong>v4.0.6</strong> 回歸初衷，專為解決 Windows 檔案總管與 macOS Finder 搜尋慢又雜、當機拖垮系統的痛點打造：結合<strong>極速多核心搜尋</strong>、<strong>沙盒防崩潰預覽</strong>、<strong>無限制多視窗並排</strong>、<strong>滑鼠右鍵手勢</strong>，以及<strong>即時修圖／裁剪影片／編輯文件檔</strong>與 <strong>.lrtemplate / .xml / .xmp 專業預設集匯入</strong>，原生支援 Windows 10/11、macOS (Apple Silicon) 與 Linux。',
-        hero_cta_dl: '前往下載中心 (v4.0.6)',
-        hero_cta_feat: '探索 v4.0.6 全功能',
+        hero_desc: '專為解決 Windows 檔案總管與 macOS Finder 搜尋慢又雜、當機拖垮系統的痛點打造：結合<strong>極速多核心搜尋</strong>、<strong>沙盒防崩潰預覽</strong>、<strong>無限制多視窗並排</strong>、<strong>滑鼠右鍵手勢</strong>、<strong>多種質感介面配色主題自由切換</strong>，以及<strong>即時修圖／裁剪影片／編輯文件檔</strong>與 <strong>.lrtemplate / .xml / .xmp 專業預設集匯入</strong>，原生支援 Windows 10/11、macOS (Apple Silicon) 與 Linux。',
+        hero_cta_dl: '前往下載中心',
+        hero_cta_feat: '探索完整功能',
         mock_back: '⬅ 上一頁',
         mock_fwd: '➡ 下一頁',
         mock_up: '⬆ 上一層',
@@ -1601,7 +1677,7 @@
         cmp_sub: '把多視窗檔案總管與日常修圖剪輯工作流，濃縮進一個僅數 MB 的極速原生程式',
         cmp_col_feat: '能力指標',
         cmp_col_os: '系統內建 (Explorer / Finder)',
-        cmp_col_mine: 'MINE v4.0.6',
+        cmp_col_mine: 'MINE',
         cmp_r1_k: '多視窗排列',
         cmp_r1_o: '單視窗分頁或雙欄',
         cmp_r1_m: '無限制 MDI 子視窗、智慧網格、自由拖放與八方向縮放',
@@ -1641,18 +1717,22 @@
         g7_d: '按住右鍵先上後左',
         g8_t: '捲動至開頭／結尾',
         g8_d: '按住右鍵同時滾動滾輪',
+        store_dl_title: '下載 MINE 官方版本',
+        store_dl_desc: '透過 Microsoft Store 取得 Windows 10 / 11 官方版本，內含免費試用、自動更新與微軟安全簽章驗證。',
+        store_badge_sub: 'Get it from',
+        store_dl_note: '※ 商店上架準備中，正式上架後將更新為 MINE 專屬商店連結。',
         dl_unlocked: '✅ 已通過身分驗證，所有下載連結已就緒！',
         dl_relock: '重新鎖定 🔒',
-        dl_gate_title: 'MINE 下載中心安全驗證',
-        dl_gate_hint: '請輸入 4 位數存取 PIN 碼以解鎖下載',
+        dl_gate_title: '友情評估下載區（PIN 碼解鎖）',
+        dl_gate_hint: '請輸入 4 位數存取 PIN 碼以解鎖可攜版下載',
         dl_gate_btn: '解鎖並顯示下載 🔓',
         dl_gate_err: '❌ PIN 碼錯誤，請重新輸入！',
-        dl_win_sub: 'v4.0.6 綠色免安裝 ＋ 安裝腳本',
-        dl_win_meta: '• 格式: ZIP 整合包 (3.6 MB)<br>• 檔案: <code>MINE_v4.0.6_Windows_x64.zip</code><br>• 內含: <code>MINE_v4.0.6/mine.exe</code> + 安裝/解除安裝腳本<br>• 特色: 隨插即用，零系統依賴',
-        dl_win_btn: '下載 Windows 版 (v4.0.6)',
-        dl_mac_sub: 'v4.0.6 M1 / M2 / M3 / M4 原生版',
-        dl_mac_meta: '• 格式: ZIP 封裝 (3.4 MB)<br>• 檔案: <code>MINE_v4.0.6_macOS_ARM64.zip</code><br>• 內含: <code>MINE.app</code> 原生應用程式<br>• 特色: 極致能效，瞬間啟動',
-        dl_mac_btn: '下載 macOS 版 (v4.0.6)',
+        dl_win_sub: '綠色免安裝 ＋ 安裝腳本',
+        dl_win_meta: '• 格式: ZIP 整合包<br>• 檔案: <code>MINE_v4.0.6_Windows_x64.zip</code><br>• 內含: <code>mine.exe</code> + 安裝/解除安裝腳本<br>• 特色: 隨插即用，零系統依賴',
+        dl_win_btn: '下載 Windows 可攜版',
+        dl_mac_sub: 'M1 / M2 / M3 / M4 原生版',
+        dl_mac_meta: '• 格式: ZIP 封裝<br>• 檔案: <code>MINE_v4.0.6_macOS_ARM64.zip</code><br>• 內含: <code>MINE.app</code> 原生應用程式<br>• 特色: 極致能效，瞬間啟動',
+        dl_mac_btn: '下載 macOS 原生版',
         dl_lin_sub: '支援架構・預編譯版籌備中',
         dl_lin_meta: '• 狀態: 預編譯版本尚未開放下載<br>• 支援: Ubuntu, Fedora, Arch 等主流發行版<br>• 說明: 暫不於此處提供直接下載',
         dl_lin_btn: '即將推出預編譯版',
@@ -1668,18 +1748,18 @@
       },
       'en': {
         page_title: 'MINE - Multiple Interface Next-gen Explorer | Lightweight Multi-Pane File Manager',
-        page_desc: 'A blazing-fast native Rust file manager (6–8 MB binary) with unlimited MDI split panes, mouse gestures, built-in Photo Studio & Lightbox, full-length animated media & video tools, zero-extract ZIP browsing, File Shelf, File Lock Detector, and safe inline text editing for Windows, macOS, and Linux.',
+        page_desc: 'A blazing-fast native Rust file manager with fast multi-core search, crash-safe preview, unlimited MDI split panes, customizable UI color themes, mouse gestures, built-in Photo Studio, video trimming, inline text editing, and zero-extract ZIP browsing for Windows, macOS, and Linux.',
         skip_link: 'Skip to main content',
         nav_features: 'Features',
         nav_compare: 'Compare',
         nav_gestures: 'Gestures',
         nav_contact: 'Contact',
         nav_download: 'Download',
-        hero_badge: 'Pure Native Rust · Only 6–8 MB Binary (3.4–3.6 MB Zip)',
+        hero_badge: 'Pure Native Rust · Ultra-Lightweight & Zero Bloat',
         hero_title: 'Built to Fix File Explorer’s Biggest Pain Points · <span class="gradient">Fast Search & Multi-Pane</span><br>Crash-Safe Native Rust Workspace for Files, Photos, Video & Text',
-        hero_desc: '<strong>v4.0.6</strong> solves the everyday frustrations of Windows Explorer and macOS Finder—slow, noisy search and system-wide crashes—with <strong>fast multi-core search</strong>, <strong>crash-safe preview</strong>, <strong>unlimited MDI panes</strong>, <strong>mouse gestures</strong>, <strong>inline photo/video/document editing</strong>, and <strong>.lrtemplate / .xml / .xmp preset import</strong> across Windows 10/11, macOS (Apple Silicon), and Linux.',
-        hero_cta_dl: 'Go to Downloads (v4.0.6)',
-        hero_cta_feat: 'Explore v4.0.6 Features',
+        hero_desc: 'Built to solve the everyday frustrations of Windows Explorer and macOS Finder—slow, noisy search and system-wide crashes—with <strong>fast multi-core search</strong>, <strong>crash-safe preview</strong>, <strong>unlimited MDI panes</strong>, <strong>mouse gestures</strong>, <strong>multiple curated UI color themes</strong>, <strong>inline photo/video/document editing</strong>, and <strong>.lrtemplate / .xml / .xmp preset import</strong> across Windows 10/11, macOS (Apple Silicon), and Linux.',
+        hero_cta_dl: 'Download MINE',
+        hero_cta_feat: 'Explore All Features',
         mock_back: '⬅ Back',
         mock_fwd: '➡ Forward',
         mock_up: '⬆ Up',
@@ -1716,7 +1796,7 @@
         cmp_sub: 'Replace bloated explorers and extra utility apps with one fast native workspace',
         cmp_col_feat: 'Capability',
         cmp_col_os: 'Built-in (Explorer / Finder)',
-        cmp_col_mine: 'MINE v4.0.6',
+        cmp_col_mine: 'MINE',
         cmp_r1_k: 'Multi-Pane Layout',
         cmp_r1_o: 'Tabs or single/dual pane only',
         cmp_r1_m: 'Unlimited MDI panes, Smart Grid, free layout & 8-way resize',
@@ -1756,18 +1836,22 @@
         g7_d: 'Right-click up then left',
         g8_t: 'Jump Top / Bottom',
         g8_d: 'Hold right-click + scroll wheel',
+        store_dl_title: 'Download MINE Official Edition',
+        store_dl_desc: 'Get MINE for Windows 10 / 11 from the Microsoft Store with a free trial, automatic updates, and verified Microsoft signing.',
+        store_badge_sub: 'Get it from',
+        store_dl_note: '* Microsoft Store submission in progress — direct Store link will be updated here upon launch.',
         dl_unlocked: '✅ Verified! All download links are ready.',
         dl_relock: 'Lock Again 🔒',
-        dl_gate_title: 'MINE Download Gate',
-        dl_gate_hint: 'Enter the 4-digit access PIN to unlock downloads',
+        dl_gate_title: 'Evaluation Download Zone (PIN Unlock)',
+        dl_gate_hint: 'Enter the 4-digit access PIN to unlock portable builds',
         dl_gate_btn: 'Unlock Downloads 🔓',
         dl_gate_err: '❌ Incorrect PIN. Please try again.',
-        dl_win_sub: 'v4.0.6 Portable + Installer Scripts',
-        dl_win_meta: '• Format: ZIP Bundle (3.6 MB)<br>• File: <code>MINE_v4.0.6_Windows_x64.zip</code><br>• Includes: <code>MINE_v4.0.6/mine.exe</code> + install/uninstall scripts<br>• Plug & play, zero runtime dependencies',
-        dl_win_btn: 'Download Windows (v4.0.6)',
-        dl_mac_sub: 'v4.0.6 M1 / M2 / M3 / M4 Native',
-        dl_mac_meta: '• Format: ZIP Archive (3.4 MB)<br>• File: <code>MINE_v4.0.6_macOS_ARM64.zip</code><br>• Includes: <code>MINE.app</code> native bundle<br>• Ultra-efficient, instant launch',
-        dl_mac_btn: 'Download macOS (v4.0.6)',
+        dl_win_sub: 'Portable + Installer Scripts',
+        dl_win_meta: '• Format: ZIP Bundle<br>• File: <code>MINE_v4.0.6_Windows_x64.zip</code><br>• Includes: <code>mine.exe</code> + install/uninstall scripts<br>• Plug & play, zero runtime dependencies',
+        dl_win_btn: 'Download Windows Portable',
+        dl_mac_sub: 'M1 / M2 / M3 / M4 Native',
+        dl_mac_meta: '• Format: ZIP Archive<br>• File: <code>MINE_v4.0.6_macOS_ARM64.zip</code><br>• Includes: <code>MINE.app</code> native bundle<br>• Ultra-efficient, instant launch',
+        dl_mac_btn: 'Download macOS Native',
         dl_lin_sub: 'Supported · Prebuilt Binary Coming Soon',
         dl_lin_meta: '• Status: Prebuilt binary not yet available<br>• Support: Ubuntu, Fedora, Arch & major distros<br>• Note: Direct download is currently unavailable',
         dl_lin_btn: 'Prebuilt Binary Coming Soon',
@@ -1783,18 +1867,18 @@
       },
       'ja': {
         page_title: 'MINE - Multiple Interface Next-gen Explorer | 超軽量マルチペイン・ジェスチャー対応ファイルマネージャー',
-        page_desc: '純 Rust ネイティブで開発された超軽量ファイルマネージャー（本体 6〜8 MB）。無制限マルチペイン分割、マウスジェスチャー、内蔵フォトレタッチ、GIF/APNG/WebP 完全再生＆動画変換、ZIP 仮想閲覧、ファイルシェルフ、ロック検出、安全なテキスト直接編集に対応。Windows / macOS / Linux 対応。',
+        page_desc: '純 Rust ネイティブで開発された超軽量ファイルマネージャー。高速マルチコア検索、クラッシュ防止プレビュー、無制限マルチペイン、多彩なカラーテーマ、マウスジェスチャー、内蔵フォトスタジオ、動画カット、安全なテキスト直接編集、ZIP 仮想閲覧に対応。Windows / macOS / Linux 対応。',
         skip_link: 'メインコンテンツへ移動',
         nav_features: '主な機能',
         nav_compare: '比較',
         nav_gestures: 'ジェスチャー',
         nav_contact: 'お問い合わせ',
         nav_download: 'ダウンロード',
-        hero_badge: '純 Rust ネイティブ・本体 6〜8 MB（圧縮 3.4〜3.6 MB）',
+        hero_badge: '純 Rust ネイティブ・超軽量＆ゼロ負荷',
         hero_title: '標準ファイラーの長年の不満を解消・<span class="gradient">爆速検索 × 無制限マルチペイン</span><br>落ちない安定設計に画像・動画・文書編集を凝縮した超軽量ワークスペース',
-        hero_desc: '<strong>v4.0.6</strong> は Windows エクスプローラーや Finder の「検索が遅くて見つからない」「エラーで全体が固まる」課題を解決。<strong>高速マルチコア検索</strong>、<strong>クラッシュ防止プレビュー</strong>、<strong>無制限マルチペイン</strong>、<strong>マウスジェスチャー</strong>に加え、<strong>画像・動画・文書の即時編集</strong>と <strong>.lrtemplate / .xml / .xmp プリセット読込</strong>に対応します。',
-        hero_cta_dl: 'ダウンロードへ (v4.0.6)',
-        hero_cta_feat: 'v4.0.6 の機能を見る',
+        hero_desc: 'Windows エクスプローラーや Finder の「検索が遅くて見つからない」「エラーで全体が固まる」課題を解決。<strong>高速マルチコア検索</strong>、<strong>クラッシュ防止プレビュー</strong>、<strong>無制限マルチペイン</strong>、<strong>マウスジェスチャー</strong>、<strong>選べる多彩なカラーテーマ</strong>に加え、<strong>画像・動画・文書の即時編集</strong>と <strong>.lrtemplate / .xml / .xmp プリセット読込</strong>に対応します。',
+        hero_cta_dl: 'ダウンロードへ',
+        hero_cta_feat: '全機能を見る',
         mock_back: '⬅ 戻る',
         mock_fwd: '➡ 進む',
         mock_up: '⬆ 上へ',
@@ -1831,7 +1915,7 @@
         cmp_sub: '標準ファイラーの不満を解消し、編集ツールまで一つの軽量アプリに統合',
         cmp_col_feat: '機能項目',
         cmp_col_os: '標準 (Explorer / Finder)',
-        cmp_col_mine: 'MINE v4.0.6',
+        cmp_col_mine: 'MINE',
         cmp_r1_k: 'ペイン分割',
         cmp_r1_o: 'タブまたは最大2画面',
         cmp_r1_m: '無制限MDI分割・自動グリッド・自由配置・8方向リサイズ',
@@ -1871,18 +1955,22 @@
         g7_d: '右ドラッグ：上 → 左',
         g8_t: '先頭／末尾へ移動',
         g8_d: '右クリック＋ホイール',
+        store_dl_title: 'MINE 公式版をダウンロード',
+        store_dl_desc: 'Microsoft Store から Windows 10 / 11 公式版を入手できます。無料トライアル・自動更新・公式署名付き。',
+        store_badge_sub: 'Get it from',
+        store_dl_note: '※ 現在ストア公開準備中です。公開後、専用ストアリンクへ更新されます。',
         dl_unlocked: '✅ 認証完了！すべてのダウンロードが利用可能です。',
         dl_relock: '再ロック 🔒',
-        dl_gate_title: 'MINE ダウンロード認証',
+        dl_gate_title: '評価用ポータブル版ダウンロード（PIN 認証）',
         dl_gate_hint: 'ダウンロードを表示するには4桁のPINコードを入力してください',
         dl_gate_btn: 'ロック解除してダウンロード 🔓',
         dl_gate_err: '❌ PINコードが正しくありません。',
-        dl_win_sub: 'v4.0.6 ポータブル＋インストール補助',
-        dl_win_meta: '• 形式: ZIP パッケージ (3.6 MB)<br>• ファイル: <code>MINE_v4.0.6_Windows_x64.zip</code><br>• 内容: <code>MINE_v4.0.6/mine.exe</code> ＋ 導入/削除スクリプト<br>• 外部ランタイム不要の軽量構成',
-        dl_win_btn: 'Windows 版をダウンロード (v4.0.6)',
-        dl_mac_sub: 'v4.0.6 M1 / M2 / M3 / M4 ネイティブ',
-        dl_mac_meta: '• 形式: ZIP アーカイブ (3.4 MB)<br>• ファイル: <code>MINE_v4.0.6_macOS_ARM64.zip</code><br>• 内容: <code>MINE.app</code> ネイティブアプリ<br>• 省電力・高速起動',
-        dl_mac_btn: 'macOS 版をダウンロード (v4.0.6)',
+        dl_win_sub: 'ポータブル＋インストール補助',
+        dl_win_meta: '• 形式: ZIP パッケージ<br>• ファイル: <code>MINE_v4.0.6_Windows_x64.zip</code><br>• 内容: <code>mine.exe</code> ＋ 導入/削除スクリプト<br>• 外部ランタイム不要の軽量構成',
+        dl_win_btn: 'Windows ポータブル版',
+        dl_mac_sub: 'M1 / M2 / M3 / M4 ネイティブ',
+        dl_mac_meta: '• 形式: ZIP アーカイブ<br>• ファイル: <code>MINE_v4.0.6_macOS_ARM64.zip</code><br>• 内容: <code>MINE.app</code> ネイティブアプリ<br>• 省電力・高速起動',
+        dl_mac_btn: 'macOS ネイティブ版',
         dl_lin_sub: '対応環境・プリビルド版 準備中',
         dl_lin_meta: '• 状態: プリビルド版はまだ公開されていません<br>• 対応: Ubuntu, Fedora, Arch など主要ディストロ<br>• 案内: 現在はダウンロードできません',
         dl_lin_btn: 'プリビルド版 近日公開',
